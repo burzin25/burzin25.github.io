@@ -1,0 +1,87 @@
+// Single source of truth for everything shown on the site and the résumé page.
+// Only results marked Verified in the master résumé appear here. Results are stated as percentages.
+import type { ThumbKey } from "../components/thumbs";
+
+export type Category = "featured" | "ai" | "cv" | "data";
+export type Work = {
+  thumb: ThumbKey;
+  hasRepo: boolean;
+  href?: string;
+  cats: Category[];
+  meta: string;
+  title: string;
+  outcome: string;
+  tags: string[];
+};
+
+export const tabs: { id: Category; label: string }[] = [
+  { id: "featured", label: "Featured" },
+  { id: "ai", label: "AI and LLM" },
+  { id: "cv", label: "Computer vision" },
+  { id: "data", label: "Data and analytics" },
+];
+
+export const works: Work[] = [
+        { thumb: 'Vision', hasRepo: false, cats: ['featured', 'cv'], meta: 'Wieland · 2024 to now · in validation', title: 'Machine vision inspection for copper tubes', outcome: 'A good or bad verdict over 95% faster than the old test', tags: ['Machine vision', 'Roboflow', 'Optics design'] },
+        { thumb: 'Sap', hasRepo: false, cats: ['featured', 'data'], meta: 'Wieland · 2024 to now', title: 'SAP production data automation', outcome: 'Daily data update cut by 88%', tags: ['Python', 'SAP GUI Scripting', 'pytest'] },
+        { thumb: 'Dash', hasRepo: false, cats: ['featured', 'data'], meta: 'Wieland · 2024 to now', title: 'Power BI reporting for 8 departments', outcome: '15 reports, 30+ weekly viewers', tags: ['Power BI', 'Databricks', 'DAX'] },
+        { thumb: 'Ops', hasRepo: true, href: 'https://github.com/burzin25/Autonomous-Manufacturing-Intelligence-Platform', cats: ['featured', 'ai'], meta: 'Personal project · 2026', title: 'Ops Investigator: ask a plant question in plain English', outcome: 'An LLM plans and writes. Python does all the math.', tags: ['OpenAI Agents', 'pandas', 'Gradio'] },
+        { thumb: 'Rag', hasRepo: true, href: 'https://github.com/burzin25/docmind', cats: ['featured', 'ai'], meta: 'Personal project · 2026', title: 'DocMind: cited answers over your PDFs', outcome: 'Keyword and semantic search, reranked, with a built-in test', tags: ['BM25', 'FAISS', 'Cross-encoder'] },
+        { thumb: 'Anomaly', hasRepo: true, href: 'https://github.com/burzin25/metal_nut_defect_detection', cats: ['featured', 'cv'], meta: 'Personal project · 2026', title: 'Defect detection from good parts only', outcome: 'PatchCore finds and outlines flaws it was never shown', tags: ['PyTorch', 'PatchCore', 'Streamlit'] },
+        { thumb: 'Review', hasRepo: true, href: 'https://github.com/burzin25/CodeSage', cats: ['ai'], meta: 'Personal project · 2026', title: 'CodeSage: AI code review in one paste', outcome: 'Bugs, security, complexity and refactors, run in parallel', tags: ['LangChain', 'Groq', 'LangSmith'] },
+        { thumb: 'Sales', hasRepo: true, href: 'https://github.com/burzin25/ai_sales_development_rep_orchestrator', cats: ['ai'], meta: 'Personal project · 2026', title: 'Multi-agent sales email drafter', outcome: 'Three agents draft, a manager agent picks the best', tags: ['OpenAI Agents', 'Streamlit', 'Resend'] },
+        { thumb: 'Loop', hasRepo: true, href: 'https://github.com/burzin25/insight-loop', cats: ['ai'], meta: 'Personal project · 2026', title: 'InsightLoop: an agent loop from scratch', outcome: 'Reason, act, observe, repeat, with no agent framework', tags: ['OpenAI', 'ReAct', 'Streamlit'] },
+        { thumb: 'Chat', hasRepo: true, href: 'https://github.com/burzin25/chat-with-any-website', cats: ['ai'], meta: 'Personal project · 2026', title: 'Chat with any website', outcome: 'Paste a URL, ask follow-ups, get answers from that page', tags: ['LangChain', 'Chroma', 'Groq'] },
+        { thumb: 'Print', hasRepo: false, cats: ['cv'], meta: 'Project · 2023', title: 'Flaw detection for 3D prints', outcome: '87% accuracy, 62% less bad-print waste', tags: ['PyTorch', 'YOLOv5', 'ResNet'] },
+        { thumb: 'Tpl', hasRepo: true, href: 'https://github.com/ME-453-Data-Science-in-Manufacturing-QC/ME453-Final-Project', cats: ['cv'], meta: 'Team project · UIUC · 2024', title: 'Quality checks for micro-printed structures', outcome: 'A CNN sorts four quality classes, a sliding window finds damage', tags: ['Keras', 'OpenCV', 'Sliding window'] },
+        { thumb: 'Churn', hasRepo: true, href: 'https://github.com/burzin25/Predicting-Customer-Churn-in-Subscription-Services', cats: ['data'], meta: 'Project · 2024', title: 'Subscriber churn prediction', outcome: 'Precision and recall both near 90% on held-out users', tags: ['Keras', 'scikit-learn', 'KKBox data'] }
+      ];
+
+export const results = [
+        { n: '95%+', t: 'faster good or bad verdict on copper tubes' },
+        { n: '88%', t: 'less time for the daily SAP data update' },
+        { n: '30+', t: 'people use my Power BI reports every week' },
+        { n: '33%', t: 'shorter production cycle from 3 deployed models' }
+      ];
+
+export const steps = [
+        { n: '01', t: 'Go to the source', d: 'Work beside the operators who live with the problem.' },
+        { n: '02', t: 'Define the metric', d: 'Agree on what is counted and who owns the number.' },
+        { n: '03', t: 'Build and validate', d: 'Test on data the model never saw. Reconcile to the source.' },
+        { n: '04', t: 'Put it in their hands', d: 'Packaged tools and dashboards that non-technical staff run.' },
+        { n: '05', t: 'Hand it over', d: 'Documentation, named owners and training.' }
+      ];
+
+export const jobs: { dates: string; role: string; org: string; points: string[] }[] = [
+        {"dates": "Jun 2024 to now", "role": "Data Scientist and Automation Engineer", "org": "Wieland · Wheeling, IL", "points": ["Led design of an offline machine vision system for copper tubes (telecentric optics, custom fixtures, Roboflow), delivering verdicts over 95% faster and earning recommendations to other plants.", "Automated daily SAP reporting by building a Python app (SAP GUI Scripting, pandas, PyInstaller) that operators run themselves, cutting the data update about 88%.", "Diagnosed recurring SAP tool failures by tracing VPN errors to the real backend hostname, then added a DNS check in Python that cut failure time about 98%.", "Owned plant KPI reporting by building Power BI reports for 8 departments on Azure Databricks data (DAX, semantic models), now read weekly by 30+ people.", "Drove the plant's first end-to-end data and vision program, coordinating vendors, engineering and leadership, and mentoring 4 engineers and interns."]},
+        {"dates": "Jun 2023 to May 2024", "role": "Geospatial Analyst Intern", "org": "University of Illinois Facilities and Services", "points": ["Streamlined cross-department decisions by building KPI-driven Power BI dashboards that cut decision time 70%.", "Spearheaded a campus-wide waste initiative that raised program efficiency 30% and recyclable collection 15%."]},
+        {"dates": "Mar to Jul 2022", "role": "Marketing Data Scientist", "org": "Balaji Telefilms · Mumbai", "points": ["Lifted sales conversions 20% by segmenting customers with logistic regression so marketing could target offers.", "Reduced customer attrition from 12% to 7% by training a gradient boosting churn model (86% accurate) that flags at-risk customers.", "Accelerated reporting 80% by designing an AWS data pipeline (Kinesis, Glue, S3)."]},
+        {"dates": "Aug 2019 to Jul 2021", "role": "Manufacturing Data Scientist", "org": "Scott Poonawala · Daman, India", "points": ["Shortened production cycle time 33% by building and deploying 3 predictive models.", "Secured an R&D grant project that cut errors 13% and delivered annual manufacturing cost savings.", "Designed machine parts in Siemens NX with GD&T drawings, working with machinists on what each machine could make."]}
+      ];
+
+export const learn = [
+        { k: 'Education', t: 'MS Information Management, UIUC', d: 'Data Science and ML, 2022 to 2024' },
+        { k: 'Education', t: 'BE Mechanical Engineering, Pune', d: '2014 to 2018' },
+        { k: 'Certification', t: 'AWS Cloud Practitioner', d: 'and Microsoft Azure Fundamentals' }
+      ];
+
+export const skills = [
+        { title: 'GenAI and LLM', line: 'RAG with hybrid search and reranking, LLM agents and tool calling, OpenAI Agents SDK, LangChain, CrewAI, FAISS, Chroma, sentence-transformers, LangSmith tracing, retrieval evaluation' },
+        { title: 'Machine vision', line: 'PyTorch, PatchCore anomaly detection, YOLOv5, ResNet, Roboflow, CLAHE, FFT, blob analysis, telecentric optics, lighting design, camera selection' },
+        { title: 'Data, ML and cloud', line: 'Azure Databricks, Delta Lake, Power BI (DAX, Power Query), SQL Server, scikit-learn, gradient boosting, AWS (Kinesis, Glue, S3)' },
+        { title: 'Automation and software', line: 'Python, PyQt5, SAP GUI Scripting, Selenium, pandas, openpyxl, pytest, PyInstaller, Streamlit, Gradio, GitHub Actions' },
+        { title: 'Mechanical design', line: 'Siemens NX, GD&T, fixture design, 3D-printed enclosures' }
+      ];
+
+export const resumeProjects = [
+        {"title": "Flaw detection for 3D prints", "href": "https://github.com/burzin25", "line": "Built a flaw detector (PyTorch, YOLOv5, ResNet) that cut bad-print waste 62% at 87% accuracy."},
+        {"title": "Ops Investigator", "href": "https://github.com/burzin25/Autonomous-Manufacturing-Intelligence-Platform", "line": "Created a plant Q&A tool where an LLM plans and pandas computes every number (OpenAI Agents SDK, Gradio)."},
+        {"title": "DocMind", "href": "https://github.com/burzin25/docmind", "line": "Engineered cited PDF answers with BM25, FAISS and cross-encoder reranking (Streamlit)."},
+        {"title": "Defect detection from good parts only", "href": "https://github.com/burzin25/metal_nut_defect_detection", "line": "Developed PatchCore anomaly detection trained on good parts only (PyTorch, Streamlit)."}
+      ];
+
+export const links = {
+  email: "burzin@live.com",
+  linkedin: "https://linkedin.com/in/burzinwadia",
+  github: "https://github.com/burzin25",
+};

@@ -1,0 +1,188 @@
+import { StrictMode, useState } from "react";
+import { createRoot } from "react-dom/client";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "./styles.css";
+import { tabs, works, results, steps, jobs, learn, skills, links, type Category } from "./data/content";
+import Thumb from "./components/Thumb";
+
+const base = import.meta.env.BASE_URL;
+
+function Header() {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+  return (
+    <header className="wrap top">
+      <a href="#top" className="brand">Burzin Wadia</a>
+      <button type="button" className="menu-btn" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+          <path className="s" d={open ? "M5 5L17 17M17 5L5 17" : "M3 7H19M3 15H19"} />
+        </svg>
+      </button>
+      <nav id="site-nav" className={"nav" + (open ? " open" : "")} aria-label="Main">
+        <a href="#work" onClick={close}>Work</a>
+        <a href="#how" onClick={close}>How I work</a>
+        <a href="#experience" onClick={close}>Experience</a>
+        <a href="#skills" onClick={close}>Skills</a>
+        <a href="#contact" onClick={close}>Contact</a>
+        <a href={`${base}resume/`} className="pill">Résumé</a>
+      </nav>
+    </header>
+  );
+}
+
+function Work() {
+  const [tab, setTab] = useState<Category>("featured");
+  const shown = works.filter((w) => w.cats.includes(tab));
+  return (
+    <section id="work" className="wrap section" aria-labelledby="work-h">
+      <h2 id="work-h">Selected work</h2>
+      <p className="lede">Start with Featured, or filter by kind of work.</p>
+      <div className="tabs" role="group" aria-label="Filter projects by kind of work">
+        {tabs.map((t) => (
+          <button key={t.id} type="button" className="tab" aria-pressed={tab === t.id} onClick={() => setTab(t.id)}>
+            {t.label}
+            <small className="mono">{works.filter((w) => w.cats.includes(t.id)).length}</small>
+          </button>
+        ))}
+      </div>
+      <div className="grid">
+        {shown.map((w) => {
+          const inner = (
+            <>
+              <Thumb kind={w.thumb} />
+              <div className="card-body">
+                <div className="meta mono">{w.meta}</div>
+                <h3>{w.title}</h3>
+                <p className="outcome">{w.outcome}</p>
+                <div className="tags">
+                  {w.tags.map((t) => (
+                    <span key={t} className="tag mono">{t}</span>
+                  ))}
+                </div>
+                {w.hasRepo && <div className="repo mono">View on GitHub →</div>}
+              </div>
+            </>
+          );
+          return w.href ? (
+            <a key={w.title} href={w.href} className="card" target="_blank" rel="noopener noreferrer" aria-label={`${w.title}, opens GitHub`}>
+              {inner}
+            </a>
+          ) : (
+            <article key={w.title} className="card">{inner}</article>
+          );
+        })}
+      </div>
+      <p className="more">
+        <a href={links.github} className="lnk" target="_blank" rel="noopener noreferrer">More projects on GitHub →</a>
+      </p>
+    </section>
+  );
+}
+
+function App() {
+  return (
+    <>
+      <a href="#work" className="skip">Skip to work</a>
+      <Header />
+      <main>
+        <section id="top" className="wrap hero">
+          <div className="eyebrow mono">Data scientist · AI engineer · Mechanical engineer</div>
+          <h1>I build the whole system: hardware, model, software and dashboard.</h1>
+          <p>Mechanical engineer turned ML engineer. At Wieland I built a machine vision inspection station, the SAP automation behind daily plant reporting, and the Power BI layer that leadership reads.</p>
+          <div className="cta">
+            <a href="#work" className="btn">See selected work</a>
+            <a href="#contact" className="lnk">Get in touch →</a>
+          </div>
+        </section>
+
+        <section className="results" aria-label="Results">
+          <div className="wrap">
+            {results.map((r) => (
+              <div key={r.n} className="result">
+                <b>{r.n}</b>
+                <span>{r.t}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <Work />
+
+        <section id="how" className="wrap section" aria-labelledby="how-h">
+          <h2 id="how-h">How I work</h2>
+          <p className="lede" style={{ marginBottom: 48 }}>The loop I run when a team brings me a problem.</p>
+          <div className="steps">
+            {steps.map((s) => (
+              <div key={s.n} className="step">
+                <div className="n mono">{s.n}</div>
+                <h3>{s.t}</h3>
+                <p>{s.d}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="experience" className="wrap section" aria-labelledby="exp-h">
+          <h2 id="exp-h" style={{ marginBottom: 40 }}>Experience</h2>
+          <div>
+            {jobs.map((j) => (
+              <div key={j.role + j.dates} className="job">
+                <div className="dates mono">{j.dates}</div>
+                <div>
+                  <h3>{j.role}</h3>
+                  <div className="org">{j.org}</div>
+                  <ul>
+                    {j.points.map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
+            <div className="learn">
+              <div className="k mono">Background</div>
+              {learn.map((e) => (
+                <div key={e.t}>
+                  <b>{e.t}</b>
+                  <span>{e.d}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="skills" className="wrap section" aria-labelledby="skills-h">
+          <h2 id="skills-h" style={{ marginBottom: 40 }}>Skills</h2>
+          <div className="skills">
+            {skills.map((g) => (
+              <div key={g.title} className="skill">
+                <h3>{g.title}</h3>
+                <p>{g.line}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <footer id="contact" className="contact">
+        <div className="wrap">
+          <h2>Building AI or data systems for industry? Let's talk.</h2>
+          <div className="row">
+            <a href={`mailto:${links.email}`} className="btn">{links.email}</a>
+            <a href={links.linkedin} className="lnk" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href={links.github} className="lnk" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href={`${base}resume/`} className="lnk">Résumé</a>
+          </div>
+          <div className="foot mono">Burzin Wadia · Chicago area</div>
+        </div>
+      </footer>
+    </>
+  );
+}
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);
