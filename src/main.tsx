@@ -5,6 +5,7 @@ import "@fontsource-variable/geist-mono";
 import "./styles.css";
 import { tabs, works, results, steps, jobs, learn, skills, links, type Category } from "./data/content";
 import Thumb from "./components/Thumb";
+import { plates } from "./data/tpl";
 
 const base = import.meta.env.BASE_URL;
 
@@ -31,6 +32,25 @@ function Header() {
   );
 }
 
+const TONE: Record<string, string> = { g: "ok", m: "warn", d: "bad", u: "idle" };
+
+// Real test plate with the model's tile labels drawn on top, used as this project's thumbnail.
+function PlatePreview() {
+  return (
+    <div className="thumb photo">
+      <span className="badge mono">Interactive demo</span>
+      <div className="specimen">
+        <img src={`${base}tpl/plates/13.jpg`} alt="Microscope image of a printed plate with each tile coloured by the model's prediction" width={420} height={420} loading="lazy" />
+        <div className="ov" aria-hidden="true">
+          {Array.from(plates["13"]).map((ch, i) => (
+            <i key={i} className={TONE[ch]} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Work() {
   const [tab, setTab] = useState<Category>("featured");
   const shown = works.filter((w) => w.cats.includes(tab));
@@ -50,7 +70,7 @@ function Work() {
         {shown.map((w) => {
           const inner = (
             <>
-              <Thumb kind={w.thumb} />
+              {w.preview === "plate" ? <PlatePreview /> : <Thumb kind={w.thumb} />}
               <div className="card-body">
                 <div className="meta mono">{w.meta}</div>
                 <h3>{w.title}</h3>
@@ -62,8 +82,8 @@ function Work() {
                 </div>
                 {w.demo ? (
                   <div className="repo mono links">
-                    <a href={`${base}${w.demo}`} className="lnk">Try the interactive walkthrough →</a>
-                    {w.href && <a href={w.href} className="lnk muted" target="_blank" rel="noopener noreferrer">GitHub</a>}
+                    <a href={`${base}${w.demo}`} className="demo-btn">Try the interactive demo →</a>
+                    {w.href && <a href={w.href} className="lnk muted" target="_blank" rel="noopener noreferrer">GitHub ↗</a>}
                   </div>
                 ) : (
                   w.hasRepo && <div className="repo mono">View on GitHub →</div>

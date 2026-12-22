@@ -311,4 +311,22 @@ a.card:hover { border-color: var(--ink); }
 .repo.links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 .repo.links .muted { color: var(--muted); }
 
-.repo.links a:first-child { color: var(--accent); font-weight: 600; }
+
+/* project card with a real-image preview */
+.thumb.photo { position: relative; aspect-ratio: 480 / 220; overflow: hidden; }
+.specimen { position: absolute; top: 7%; bottom: 7%; left: 50%; transform: translateX(-50%); aspect-ratio: 1; line-height: 0; border: 1px solid var(--ink); box-shadow: 0 1px 0 var(--line); }
+.specimen img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.specimen .ov { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(5, 1fr); }
+.specimen .ov i { border: 1px solid rgba(255, 255, 255, 0.8); }
+.specimen .ov .ok { background: rgba(40, 140, 90, 0.2); }
+.specimen .ov .warn { background: rgba(230, 160, 20, 0.5); }
+.specimen .ov .bad { background: rgba(194, 58, 20, 0.55); }
+.specimen .ov .idle { background: rgba(86, 96, 112, 0.5); }
+.badge { position: absolute; top: 14px; left: 14px; z-index: 1; background: var(--accent); color: #fff; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 10px; border-radius: 4px; line-height: 1; }
+.repo.links { align-items: center; padding-top: 14px; gap: 10px 22px; }
+.demo-btn { white-space: nowrap; background: var(--accent); color: #fff; font-family: inherit; font-size: 14px; font-weight: 500; padding: 0 20px; min-height: 44px; border-radius: 999px; display: inline-flex; align-items: center; }
+.demo-btn:hover { background: #a02f0f; }
+.repo.links .muted { font-size: 13px; }
+@media (max-width: 720px) {
+  .specimen { left: auto; right: 16px; transform: none; }
+}

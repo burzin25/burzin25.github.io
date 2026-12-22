@@ -8,6 +8,7 @@ export type Work = {
   hasRepo: boolean;
   href?: string;
   demo?: string;
+  preview?: string;
   cats: Category[];
   meta: string;
   title: string;
@@ -29,7 +30,7 @@ export const works: Work[] = [
         { thumb: 'Ops', hasRepo: true, href: 'https://github.com/burzin25/Autonomous-Manufacturing-Intelligence-Platform', cats: ['featured', 'ai'], meta: 'Personal project · 2026', title: 'Ops Investigator: ask a plant question in plain English', outcome: 'An LLM plans and writes. Python does all the math.', tags: ['OpenAI Agents', 'pandas', 'Gradio'] },
         { thumb: 'Rag', hasRepo: true, href: 'https://github.com/burzin25/docmind', cats: ['featured', 'ai'], meta: 'Personal project · 2026', title: 'DocMind: cited answers over your PDFs', outcome: 'Keyword and semantic search, reranked, with a built-in test', tags: ['BM25', 'FAISS', 'Cross-encoder'] },
         { thumb: 'Anomaly', hasRepo: true, href: 'https://github.com/burzin25/metal_nut_defect_detection', cats: ['featured', 'cv'], meta: 'Personal project · 2026', title: 'Defect detection from good parts only', outcome: 'PatchCore finds and outlines flaws it was never shown', tags: ['PyTorch', 'PatchCore', 'Streamlit'] },
-        { thumb: 'Tpl', hasRepo: true, href: 'https://github.com/ME-453-Data-Science-in-Manufacturing-QC/ME453-Final-Project', cats: ['featured', 'cv'], meta: 'Team project · UIUC · 2023', title: 'Quality checks for micro-printed structures', outcome: 'A CNN sorts four quality classes and maps damage across a printed plate', tags: ['Keras', 'CNN', 'Data augmentation'], demo: 'tpl/' },
+        { thumb: 'Tpl', hasRepo: true, href: 'https://github.com/ME-453-Data-Science-in-Manufacturing-QC/ME453-Final-Project', cats: ['featured', 'cv'], meta: 'Team project · UIUC · 2023', title: 'Quality checks for micro-printed structures', outcome: 'A CNN sorts four quality classes and maps damage across a printed plate', tags: ['Keras', 'CNN', 'Data augmentation'], demo: 'tpl/', preview: 'plate' },
         { thumb: 'Review', hasRepo: true, href: 'https://github.com/burzin25/CodeSage', cats: ['ai'], meta: 'Personal project · 2026', title: 'CodeSage: AI code review in one paste', outcome: 'Bugs, security, complexity and refactors, run in parallel', tags: ['LangChain', 'Groq', 'LangSmith'] },
         { thumb: 'Sales', hasRepo: true, href: 'https://github.com/burzin25/ai_sales_development_rep_orchestrator', cats: ['ai'], meta: 'Personal project · 2026', title: 'Multi-agent sales email drafter', outcome: 'Three agents draft, a manager agent picks the best', tags: ['OpenAI Agents', 'Streamlit', 'Resend'] },
         { thumb: 'Loop', hasRepo: true, href: 'https://github.com/burzin25/insight-loop', cats: ['ai'], meta: 'Personal project · 2026', title: 'InsightLoop: an agent loop from scratch', outcome: 'Reason, act, observe, repeat, with no agent framework', tags: ['OpenAI', 'ReAct', 'Streamlit'] },
