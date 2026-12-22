@@ -330,3 +330,30 @@ a.card:hover { border-color: var(--ink); }
 @media (max-width: 720px) {
   .specimen { left: auto; right: 16px; transform: none; }
 }
+
+/* ---- anomaly walkthrough (/anomaly/) and its card preview ---- */
+.nut { position: relative; line-height: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; max-width: 448px; }
+.nut img { width: 100%; height: auto; display: block; }
+.hc { position: absolute; inset: 0; width: 100%; height: 100%; }
+.thumb-btn { appearance: none; padding: 0; border: 2px solid var(--line); border-radius: 6px; background: none; cursor: pointer; line-height: 0; overflow: hidden; }
+.thumb-btn.on { border-color: var(--accent); }
+.thumb-btn img { border: 0; border-radius: 0; }
+.score { display: block; font-size: 44px; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.flow { padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 15.5px; line-height: 1.6; color: var(--muted); max-width: 720px; }
+.flow b { color: var(--ink); font-weight: 600; }
+.dp { stroke: #fff; stroke-width: 1; }
+.dp.g { fill: rgba(40, 140, 90, 0.85); }
+.dp.d { fill: var(--ink); }
+.dp.wrong { fill: var(--accent); stroke: var(--ink); stroke-width: 1.5; }
+.thr-l { stroke: var(--accent); stroke-width: 2; }
+.legend .k.wr { background: var(--accent); }
+.slide { display: grid; grid-template-columns: auto minmax(120px, 1fr) auto; align-items: center; gap: 16px; }
+.slide label { font-size: 15px; display: flex; gap: 10px; align-items: baseline; }
+.slide input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 44px; }
+.rt { border-collapse: collapse; width: 100%; max-width: 560px; font-size: 15px; }
+.rt th, .rt td { text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); }
+.rt th { font-size: 12.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.specimen.nutcard img { object-fit: cover; }
+@media (max-width: 720px) {
+  .slide { grid-template-columns: 1fr; gap: 6px; }
+}

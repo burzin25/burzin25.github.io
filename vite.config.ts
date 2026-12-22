@@ -13,6 +13,7 @@ export default defineConfig({
         main: fileURLToPath(new URL("./index.html", import.meta.url)),
         resume: fileURLToPath(new URL("./resume/index.html", import.meta.url)),
         tpl: fileURLToPath(new URL("./tpl/index.html", import.meta.url)),
+        anomaly: fileURLToPath(new URL("./anomaly/index.html", import.meta.url)),
       },
     },
   },

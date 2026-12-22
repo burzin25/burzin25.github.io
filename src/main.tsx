@@ -6,6 +6,7 @@ import "./styles.css";
 import { tabs, works, results, steps, jobs, learn, skills, links, type Category } from "./data/content";
 import Thumb from "./components/Thumb";
 import { plates } from "./data/tpl";
+import HeatCanvas from "./components/HeatCanvas";
 
 const base = import.meta.env.BASE_URL;
 
@@ -51,6 +52,19 @@ function PlatePreview() {
   );
 }
 
+// A real test image with the model's heatmap on top, used as this project's thumbnail.
+function NutPreview() {
+  return (
+    <div className="thumb photo">
+      <span className="badge mono">Interactive demo</span>
+      <div className="specimen nutcard">
+        <img src={`${base}anomaly/img/scratch-013.jpg`} alt="A metal nut with the detector's heatmap marking the scratch" width={420} height={420} loading="lazy" />
+        <HeatCanvas src={`${base}anomaly/img/scratch-013-heat.png`} kind="heat" />
+      </div>
+    </div>
+  );
+}
+
 function Work() {
   const [tab, setTab] = useState<Category>("featured");
   const shown = works.filter((w) => w.cats.includes(tab));
@@ -70,7 +84,7 @@ function Work() {
         {shown.map((w) => {
           const inner = (
             <>
-              {w.preview === "plate" ? <PlatePreview /> : <Thumb kind={w.thumb} />}
+              {w.preview === "plate" ? <PlatePreview /> : w.preview === "nut" ? <NutPreview /> : <Thumb kind={w.thumb} />}
               <div className="card-body">
                 <div className="meta mono">{w.meta}</div>
                 <h3>{w.title}</h3>
