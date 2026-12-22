@@ -12,6 +12,7 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL("./index.html", import.meta.url)),
         resume: fileURLToPath(new URL("./resume/index.html", import.meta.url)),
+        tpl: fileURLToPath(new URL("./tpl/index.html", import.meta.url)),
       },
     },
   },

@@ -60,10 +60,18 @@ function Work() {
                     <span key={t} className="tag mono">{t}</span>
                   ))}
                 </div>
-                {w.hasRepo && <div className="repo mono">View on GitHub →</div>}
+                {w.demo ? (
+                  <div className="repo mono links">
+                    <a href={`${base}${w.demo}`} className="lnk">Try the interactive walkthrough →</a>
+                    {w.href && <a href={w.href} className="lnk muted" target="_blank" rel="noopener noreferrer">GitHub</a>}
+                  </div>
+                ) : (
+                  w.hasRepo && <div className="repo mono">View on GitHub →</div>
+                )}
               </div>
             </>
           );
+          if (w.demo) return <article key={w.title} className="card">{inner}</article>;
           return w.href ? (
             <a key={w.title} href={w.href} className="card" target="_blank" rel="noopener noreferrer" aria-label={`${w.title}, opens GitHub`}>
               {inner}

@@ -7,6 +7,7 @@ export type Work = {
   thumb: ThumbKey;
   hasRepo: boolean;
   href?: string;
+  demo?: string;
   cats: Category[];
   meta: string;
   title: string;
@@ -33,7 +34,7 @@ export const works: Work[] = [
         { thumb: 'Loop', hasRepo: true, href: 'https://github.com/burzin25/insight-loop', cats: ['ai'], meta: 'Personal project · 2026', title: 'InsightLoop: an agent loop from scratch', outcome: 'Reason, act, observe, repeat, with no agent framework', tags: ['OpenAI', 'ReAct', 'Streamlit'] },
         { thumb: 'Chat', hasRepo: true, href: 'https://github.com/burzin25/chat-with-any-website', cats: ['ai'], meta: 'Personal project · 2026', title: 'Chat with any website', outcome: 'Paste a URL, ask follow-ups, get answers from that page', tags: ['LangChain', 'Chroma', 'Groq'] },
         { thumb: 'Print', hasRepo: false, cats: ['cv'], meta: 'Project · 2023', title: 'Flaw detection for 3D prints', outcome: '87% accuracy, 62% less bad-print waste', tags: ['PyTorch', 'YOLOv5', 'ResNet'] },
-        { thumb: 'Tpl', hasRepo: true, href: 'https://github.com/ME-453-Data-Science-in-Manufacturing-QC/ME453-Final-Project', cats: ['cv'], meta: 'Team project · UIUC · 2024', title: 'Quality checks for micro-printed structures', outcome: 'A CNN sorts four quality classes, a sliding window finds damage', tags: ['Keras', 'OpenCV', 'Sliding window'] },
+        { thumb: 'Tpl', hasRepo: true, href: 'https://github.com/ME-453-Data-Science-in-Manufacturing-QC/ME453-Final-Project', cats: ['cv'], meta: 'Team project · UIUC · 2023', title: 'Quality checks for micro-printed structures', outcome: 'A CNN sorts four quality classes and maps damage across a printed plate', tags: ['Keras', 'CNN', 'Data augmentation'], demo: 'tpl/' },
         { thumb: 'Churn', hasRepo: true, href: 'https://github.com/burzin25/Predicting-Customer-Churn-in-Subscription-Services', cats: ['data'], meta: 'Project · 2024', title: 'Subscriber churn prediction', outcome: 'Precision and recall both near 90% on held-out users', tags: ['Keras', 'scikit-learn', 'KKBox data'] }
       ];
 
