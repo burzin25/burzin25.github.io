@@ -302,7 +302,7 @@ function App() {
       <section className="honest" aria-labelledby="honest-h">
         <h2 id="honest-h">What this does and does not show</h2>
         <ul>
-          <li><b>Team project.</b> Built for a university course with the project's data from an NSF-funded digital manufacturing programme.</li>
+          <li><b>Team project.</b> Built for a university course in Fall 2023, using data from an NSF-funded digital manufacturing programme. I mainly worked on the algorithm, start to end: data loading, the CNN, the augmentation experiment and the plate damage map.</li>
           <li><b>Replay, not live.</b> The model does not run in your browser. Charts and tile labels are the notebook's saved outputs.</li>
           <li><b>Validation only.</b> Accuracy figures come from a 20% validation split. The test plates are unlabelled.</li>
           <li><b>Next steps.</b> Hold out labelled plates, report per-class precision and recall, and slide overlapping windows instead of a fixed 5 × 5 cut.</li>
