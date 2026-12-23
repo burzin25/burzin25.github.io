@@ -118,6 +118,27 @@ function LoopPreview() {
   );
 }
 
+const SP_STAGES = ["Pre-checks", "ERP session", "Plan dates", "Read", "Clean", "Merge"];
+function SapPreview() {
+  return (
+    <div className="thumb photo dmprev">
+      <span className="badge mono">Interactive demo</span>
+      <div className="dmp">
+        <p className="dmp-q">From a daily copy-and-paste job to a guided run</p>
+        <div className="spv" aria-label="Six stages of a run: pre-checks, ERP session, plan dates, read, clean, merge">
+          {SP_STAGES.map((x, i) => (
+            <span key={x} aria-hidden="true">
+              <small className="mono">{String(i + 1).padStart(2, "0")}</small>
+              <b>{x}</b>
+            </span>
+          ))}
+        </div>
+        <p className="spv-n mono">Simulated run on invented data</p>
+      </div>
+    </div>
+  );
+}
+
 function Work() {
   const [tab, setTab] = useState<Category>("featured");
   const shown = works.filter((w) => w.cats.includes(tab));
@@ -137,7 +158,7 @@ function Work() {
         {shown.map((w) => {
           const inner = (
             <>
-              {w.preview === "plate" ? <PlatePreview /> : w.preview === "nut" ? <NutPreview /> : w.preview === "docmind" ? <DocMindPreview /> : w.preview === "loop" ? <LoopPreview /> : <Thumb kind={w.thumb} />}
+              {w.preview === "plate" ? <PlatePreview /> : w.preview === "nut" ? <NutPreview /> : w.preview === "docmind" ? <DocMindPreview /> : w.preview === "loop" ? <LoopPreview /> : w.preview === "sap" ? <SapPreview /> : <Thumb kind={w.thumb} />}
               <div className="card-body">
                 <div className="meta mono">{w.meta}</div>
                 <h3>{w.title}</h3>

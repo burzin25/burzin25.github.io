@@ -515,3 +515,116 @@ a.card:hover { border-color: var(--ink); }
 .lpv-r i { display: block; height: 10px; border-radius: 3px; background: rgba(86, 96, 112, 0.35); }
 .lpv-r:last-child i { background: var(--accent); }
 @media (max-width: 480px) { .lpv-r { grid-template-columns: 12px 138px minmax(0, 1fr) 26px; gap: 6px; font-size: 11px; } }
+
+/* ---- SAP automation walkthrough (/sap/) ---- */
+.sp-tabs { margin-bottom: 20px; }
+.sp-body { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.sp-h { font-size: 22px; letter-spacing: -0.02em; font-weight: 600; margin: 12px 0 -4px; }
+.sp-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.sp-steps li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 6px 14px; align-items: start; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: var(--surface); font-size: 15.5px; line-height: 1.5; }
+.sp-steps li.automated { border-left: 3px solid rgba(40, 140, 90, 0.7); background: #f7fbf8; }
+.sp-steps li.new { border-left: 3px solid var(--ink); }
+.sp-steps li.remaining { border-left: 3px solid var(--accent); background: #fdf7f4; }
+.sp-n { font-size: 13px; color: var(--accent); font-weight: 500; padding-top: 2px; }
+.sp-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; font-size: 11.5px; }
+.sp-meta small { font-size: 11.5px; color: var(--muted); flex-basis: 100%; text-align: right; }
+.sp-who, .sp-tag { font-style: normal; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 4px; padding: 3px 7px; color: var(--muted); background: var(--paper); }
+.sp-who.p { color: var(--ink); }
+.sp-tag.automated { border-color: rgba(40, 140, 90, 0.55); color: #1f7a4d; background: #f1f9f4; }
+.sp-tag.new { border-color: var(--ink); color: var(--ink); }
+.sp-tag.remaining { border-color: var(--accent); color: var(--accent); background: #fdf4f0; }
+
+.sp-rail { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.sp-stage { border: 1.5px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--surface); display: flex; flex-direction: column; gap: 2px; min-width: 0; transition: border-color .15s, background .15s; }
+.sp-stage span { font-size: 11px; color: var(--muted); }
+.sp-stage b { font-size: 14px; font-weight: 600; line-height: 1.3; }
+.sp-stage small { font-size: 11px; color: var(--muted); letter-spacing: 0.03em; }
+.sp-stage.wait { opacity: 0.55; }
+.sp-stage.now { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(15, 20, 25, 0.06); }
+.sp-stage.ok { border-color: rgba(40, 140, 90, 0.6); background: #f1f9f4; }
+.sp-stage.ok small { color: #1f7a4d; }
+.sp-stage.fail { border-color: var(--accent); background: #fdf4f0; }
+.sp-stage.fail small { color: var(--accent); }
+.sp-ctl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sp-ctl .act:disabled { opacity: 0.4; cursor: default; }
+.sp-pos { font-size: 12.5px; color: var(--muted); margin-left: 4px; }
+.sp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.sp-grid .panel { min-width: 0; }
+.sp-log { font-family: "Geist Mono Variable", ui-monospace, monospace; font-size: 12.5px; line-height: 1.7; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; min-height: 150px; overflow-x: auto; }
+.sp-row { white-space: pre-wrap; word-break: break-word; padding-left: 8px; border-left: 3px solid transparent; }
+.sp-row.cur { background: #fff; border-left-color: var(--ink); }
+.sp-row.fail { color: var(--accent); }
+.sp-row.fail.cur { border-left-color: var(--accent); background: #fdf4f0; }
+.sp-row b { font-weight: 500; }
+.sp-dim { color: var(--muted); }
+.sp-result { margin: 0; font-size: 15px; line-height: 1.55; padding: 10px 12px; border-radius: 8px; }
+.sp-result.good { background: #f1f9f4; border: 1px solid rgba(40, 140, 90, 0.5); }
+.sp-result.bad { background: #fdf4f0; border: 1px solid rgba(194, 58, 20, 0.4); }
+.sp-callout { border-left: 3px solid var(--accent); padding-left: 14px; }
+.sp-t { margin: 0 0 8px; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.sp-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.sp-tbl th { text-align: left; font-weight: 500; font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.sp-tbl td { padding: 6px 8px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.sp-tbl tr.drop td { color: var(--muted); text-decoration: line-through; background: #fdf4f0; }
+.sp-tbl tr.drop td:last-child { text-decoration: none; color: var(--accent); font-size: 11.5px; }
+.sp-tbl tr.drop em { font-style: normal; }
+.sp-tbl tr.keep td { color: var(--muted); }
+.sp-tbl tr.new td { background: #f1f9f4; }
+
+.sp-arch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 4px; }
+.sp-flow { display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
+.sp-box { appearance: none; text-align: left; font: inherit; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 10px 14px; display: flex; flex-direction: column; gap: 1px; cursor: pointer; min-height: 52px; }
+.sp-box:hover { border-color: var(--ink); }
+.sp-box.on { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.sp-box b { font-size: 15px; font-weight: 600; }
+.sp-box small { font-size: 11.5px; color: var(--muted); }
+.sp-box.on small { color: rgba(246, 247, 246, 0.75); }
+.sp-arrow { text-align: center; color: var(--muted); font-size: 14px; line-height: 1; }
+.sp-logbar { margin-top: 6px; text-align: center; font-size: 12px; color: var(--muted); border: 1.5px dashed var(--line); border-radius: 8px; padding: 8px; }
+.sp-detail { border: 1px solid var(--line); border-radius: 8px; background: var(--paper); padding: 20px; display: flex; flex-direction: column; gap: 12px; position: sticky; top: 80px; }
+.sp-detail h3 { font-size: 20px; letter-spacing: -0.02em; font-weight: 600; }
+.sp-detail p { font-size: 15.5px; line-height: 1.6; }
+.sp-detail dl { margin: 0; display: grid; gap: 4px 12px; font-size: 14.5px; line-height: 1.55; }
+.sp-detail dt { font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+.sp-detail dd { margin: 0; }
+.sp-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.sp-two .panel { min-width: 0; }
+.sp-ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.6; color: var(--muted); }
+.sp-ul b { color: var(--ink); font-weight: 600; }
+
+.sp-acc { padding: 8px 24px; gap: 0; }
+.sp-acc .item { border-bottom: 1px solid var(--line); }
+.sp-acc .item:last-child { border-bottom: 0; }
+.sp-acc .item > button { appearance: none; width: 100%; background: none; border: 0; font: inherit; color: var(--ink); text-align: left; display: grid; grid-template-columns: 30px minmax(0, 1fr) 20px; gap: 10px; align-items: center; padding: 16px 0; min-height: 56px; cursor: pointer; font-size: 16px; }
+.sp-acc .item > button span:first-child { font-size: 12.5px; color: var(--accent); }
+.sp-acc .item > button span:last-child { font-size: 20px; color: var(--muted); text-align: center; }
+.sp-acc .item .body { padding: 0 0 18px 40px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.6; color: var(--muted); max-width: 720px; }
+.sp-acc .item .body b { color: var(--ink); font-weight: 600; }
+.sp-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.sp-cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sp-cards .panel { gap: 10px; padding: 24px; min-width: 0; }
+.sp-cards h3 { font-size: 17px; letter-spacing: -0.01em; font-weight: 600; line-height: 1.3; }
+.sp-cards p { font-size: 15px; line-height: 1.6; color: var(--muted); }
+.sp-cards p b { color: var(--ink); font-weight: 600; }
+@media (max-width: 900px) {
+  .sp-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sp-grid, .sp-arch, .sp-two, .sp-cards, .sp-cards.three { grid-template-columns: minmax(0, 1fr); }
+  .sp-detail { position: static; }
+}
+@media (max-width: 600px) {
+  .sp-steps li { grid-template-columns: 24px minmax(0, 1fr); }
+  .sp-steps li .sp-meta { grid-column: 2; justify-content: flex-start; }
+  .sp-meta small { text-align: left; }
+  .sp-acc { padding: 4px 16px; }
+  .sp-acc .item .body { padding-left: 0; }
+  .sp-tbl { font-size: 13px; }
+  .sp-tbl th, .sp-tbl td { padding: 6px 4px; }
+}
+
+/* SAP card preview */
+.spv { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.spv span { border: 1.5px solid rgba(40, 140, 90, 0.55); background: #f1f9f4; border-radius: 6px; padding: 7px 6px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.spv small { font-size: 9px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.spv b { font-size: 11px; font-weight: 500; line-height: 1.25; }
+.spv-n { font-size: 11px; color: var(--muted); margin: 10px 0 0; }
+@media (max-width: 480px) { .spv { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
