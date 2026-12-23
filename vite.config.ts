@@ -14,6 +14,7 @@ export default defineConfig({
         resume: fileURLToPath(new URL("./resume/index.html", import.meta.url)),
         tpl: fileURLToPath(new URL("./tpl/index.html", import.meta.url)),
         docmind: fileURLToPath(new URL("./docmind/index.html", import.meta.url)),
+        loop: fileURLToPath(new URL("./loop/index.html", import.meta.url)),
         anomaly: fileURLToPath(new URL("./anomaly/index.html", import.meta.url)),
       },
     },
