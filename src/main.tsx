@@ -91,6 +91,33 @@ function DocMindPreview() {
   );
 }
 
+// Real numbers from run r1 of public/loop/traces.json: what each model call did, and how many prompt tokens it was sent.
+const LP_ROWS: { n: number; label: string; tok: number }[] = [
+  { n: 1, label: "record_fact ×3", tok: 112 },
+  { n: 2, label: "get_research_summary", tok: 305 },
+  { n: 3, label: "final answer", tok: 430 },
+];
+function LoopPreview() {
+  return (
+    <div className="thumb photo dmprev">
+      <span className="badge mono">Interactive demo</span>
+      <div className="dmp">
+        <p className="dmp-q">Research: the impact of coffee on cognitive productivity</p>
+        <div className="lpv" aria-label="Model calls 1 to 3: record facts, read the summary, write the answer. Prompt tokens grow from 112 to 430.">
+          {LP_ROWS.map((r) => (
+            <div key={r.n} className="lpv-r" aria-hidden="true">
+              <small className="mono">{r.n}</small>
+              <span className="mono">{r.label}</span>
+              <i style={{ width: `${(r.tok / 430) * 100}%` }} />
+              <small className="mono">{r.tok}</small>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Work() {
   const [tab, setTab] = useState<Category>("featured");
   const shown = works.filter((w) => w.cats.includes(tab));
@@ -110,7 +137,7 @@ function Work() {
         {shown.map((w) => {
           const inner = (
             <>
-              {w.preview === "plate" ? <PlatePreview /> : w.preview === "nut" ? <NutPreview /> : w.preview === "docmind" ? <DocMindPreview /> : <Thumb kind={w.thumb} />}
+              {w.preview === "plate" ? <PlatePreview /> : w.preview === "nut" ? <NutPreview /> : w.preview === "docmind" ? <DocMindPreview /> : w.preview === "loop" ? <LoopPreview /> : <Thumb kind={w.thumb} />}
               <div className="card-body">
                 <div className="meta mono">{w.meta}</div>
                 <h3>{w.title}</h3>

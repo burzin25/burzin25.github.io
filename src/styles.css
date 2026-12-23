@@ -507,3 +507,11 @@ a.card:hover { border-color: var(--ink); }
   .lp-dots { margin-left: 0; width: 100%; }
 }
 @media (max-width: 600px) { .lp-code .ln em { display: none; } .lp-code .ln.on { border-left-width: 4px; } }
+
+/* InsightLoop card preview */
+.lpv { display: flex; flex-direction: column; gap: 7px; }
+.lpv-r { display: grid; grid-template-columns: 14px 158px minmax(0, 1fr) 28px; gap: 8px; align-items: center; font-size: 12px; }
+.lpv-r small { font-size: 10.5px; color: var(--muted); }
+.lpv-r i { display: block; height: 10px; border-radius: 3px; background: rgba(86, 96, 112, 0.35); }
+.lpv-r:last-child i { background: var(--accent); }
+@media (max-width: 480px) { .lpv-r { grid-template-columns: 12px 138px minmax(0, 1fr) 26px; gap: 6px; font-size: 11px; } }

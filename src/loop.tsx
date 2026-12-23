@@ -50,6 +50,10 @@ function pretty(raw: string) {
 }
 const n0 = (v: number) => v.toLocaleString("en-US");
 
+function Rich({ text }: { text: string }) {
+  return <>{text.split(/(\*\*[^*]+\*\*)/g).map((p, i) => (/^\*\*[^*]+\*\*$/.test(p) ? <b key={i}>{p.slice(2, -2)}</b> : <Fragment key={i}>{p}</Fragment>))}</>;
+}
+
 function microsOf(run: Run): Micro[] {
   const out: Micro[] = [{ kind: "start", step: -1 }];
   run.steps.forEach((s, i) => {
@@ -196,7 +200,7 @@ function Now({ d, run, m, sel, setSel }: { d: Data; run: Run; m: Micro; sel: num
       <>
         <h3 className="lp-h">Act <small className="mono">call {s.n}</small></h3>
         <p className="lead">
-          The model replied with {s.tool_calls.length === 1 ? "a tool call" : `${s.tool_calls.length} tool calls`}, finish reason <span className="mono">{s.finish_reason}</span>. It does not run anything itself. It names a tool and fills in the arguments, and our code does the rest.
+          The model replied with {s.tool_calls.length === 1 ? "a tool call" : `${s.tool_calls.length} tool calls`}, finish reason <span className="mono">{s.finish_reason}</span>. It does not run anything itself. It names a tool and fills in the arguments, and our code does the rest.{s.tool_calls.length > 1 && " It can ask for several tools in one reply, and here it did."}
         </p>
         {s.tool_calls.map((c) => (
           <div className="lp-call" key={c.id}>
@@ -234,7 +238,7 @@ function Now({ d, run, m, sel, setSel }: { d: Data; run: Run; m: Micro; sel: num
       </p>
       <div className="lp-call result">
         <b className="mono">final answer</b>
-        <pre className="wrap">{run.final_answer ?? "(none)"}</pre>
+        <pre className="wrap"><Rich text={run.final_answer ?? "(none)"} /></pre>
       </div>
     </>
   );
@@ -359,7 +363,7 @@ function App() {
         <ul>
           <li><b>Recorded, not live.</b> These are real runs of the repository's code against {d.meta.model}, recorded on {d.meta.generated}. Replaying them costs nothing and makes no API calls.</li>
           <li><b>No search tool.</b> The agent has two tools: record a fact, and read the facts back. Its "research" is the model writing down what it already knows, so facts can be wrong and the sources it names are written by the model and not checked. Adding a real retrieval tool is the obvious next step.</li>
-          <li><b>One run each.</b> Models are not deterministic. Running a topic again can give a different number of steps or different facts.</li>
+          <li><b>One run each, all the same shape.</b> In these runs the model recorded three facts in a single reply, read them back, then wrote its answer. Models are not deterministic, and a harder topic could take more steps.</li>
           <li><b>Built to teach.</b> The loop itself is {loopLines} lines. Around it: a hard step limit of {d.meta.max_steps}, tool errors returned to the model instead of crashing, and tests that use a scripted fake model.</li>
         </ul>
         <div className="pager" style={{ marginTop: 16 }}>
