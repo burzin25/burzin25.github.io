@@ -120,6 +120,31 @@ function LoopPreview() {
   );
 }
 
+// Real numbers from the November 2018 run on the ops page (public steel-plant data, project's own metrics code).
+const OP_TILES: { label: string; value: string }[] = [
+  { label: "Readings", value: "2,880" },
+  { label: "Mean kWh", value: "29.9" },
+  { label: "Top spike", value: "157.2" },
+];
+function OpsPreview() {
+  return (
+    <div className="thumb photo dmprev">
+      <span className="badge mono">Interactive demo</span>
+      <div className="dmp">
+        <p className="dmp-q">Investigate November 2018 and compare it with October</p>
+        <div className="dmp-steps three" aria-label="Computed by Python for November 2018: 2,880 readings, mean 29.9 kWh, top spike 157.2 kWh">
+          {OP_TILES.map((x) => (
+            <span key={x.label} className="dmp-s ok" aria-hidden="true">
+              <small className="mono">{x.label}</small>
+              <b className="mono">{x.value}</b>
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const SP_STAGES = ["Pre-checks", "ERP session", "Plan dates", "Read", "Clean", "Merge"];
 function SapPreview() {
   return (
@@ -160,7 +185,7 @@ function Work() {
         {shown.map((w) => {
           const inner = (
             <>
-              {w.preview === "plate" ? <PlatePreview /> : w.preview === "nut" ? <NutPreview /> : w.preview === "docmind" ? <DocMindPreview /> : w.preview === "loop" ? <LoopPreview /> : w.preview === "sap" ? <SapPreview /> : <Thumb kind={w.thumb} />}
+              {w.preview === "plate" ? <PlatePreview /> : w.preview === "nut" ? <NutPreview /> : w.preview === "docmind" ? <DocMindPreview /> : w.preview === "loop" ? <LoopPreview /> : w.preview === "sap" ? <SapPreview /> : w.preview === "ops" ? <OpsPreview /> : <Thumb kind={w.thumb} />}
               {w.stat && (
                 <div className="stat-band">
                   <b className="mono">{w.stat.n}</b>

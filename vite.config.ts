@@ -16,6 +16,7 @@ export default defineConfig({
         docmind: fileURLToPath(new URL("./docmind/index.html", import.meta.url)),
         loop: fileURLToPath(new URL("./loop/index.html", import.meta.url)),
         sap: fileURLToPath(new URL("./sap/index.html", import.meta.url)),
+        ops: fileURLToPath(new URL("./ops/index.html", import.meta.url)),
         anomaly: fileURLToPath(new URL("./anomaly/index.html", import.meta.url)),
       },
     },
