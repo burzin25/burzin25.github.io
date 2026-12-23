@@ -394,7 +394,9 @@ a.card:hover { border-color: var(--ink); }
 .panel > .dm-open, .panel > .dm-open { padding-left: 18px; border: 1px solid var(--line); border-radius: 8px; }
 .dm-open mark { background: #fff0b8; padding: 0 2px; border-radius: 2px; color: inherit; }
 .dm-open mark.gold { background: #f6c9b9; }
-.dm-answer { font-size: 16px; line-height: 1.7; max-width: 760px; white-space: pre-wrap; margin: 0; }
+.dm-answer { font-size: 16px; line-height: 1.7; max-width: 760px; margin: 12px 0 0; }
+.dm-answer p, .dm-answer ul { margin: 0 0 12px; }
+.dm-answer ul { padding-left: 20px; }
 .dm-cite { appearance: none; border: 1.5px solid var(--line); background: var(--surface); border-radius: 999px; min-width: 24px; height: 24px; margin: 0 2px; font-size: 12px; cursor: pointer; padding: 0 6px; vertical-align: 1px; color: var(--ink); }
 .dm-cite:hover, .dm-cite[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .dm-bars { display: flex; flex-direction: column; gap: 12px; }
@@ -424,3 +426,21 @@ a.card:hover { border-color: var(--ink); }
   .dm-tbl { overflow-x: auto; }
   .dm-tbl .r { min-width: 640px; }
 }
+
+.dm-reveal { border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.dm-reveal summary { cursor: pointer; padding: 12px 16px; font-size: 14.5px; color: var(--muted); }
+.dm-reveal[open] summary { border-bottom: 1px solid var(--line); color: var(--ink); }
+.dm-reveal .dm-open { padding: 14px 16px; border-top: 0; }
+.dm-reveal .dm-open + .dm-open { border-top: 1px dashed var(--line); }
+
+/* DocMind card preview: real ranks for one test question */
+.dmprev { background: var(--paper); aspect-ratio: auto; overflow: visible; min-height: 200px; }
+.dmp { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 14px; min-height: 100%; padding: 52px 22px 22px; box-sizing: border-box; }
+.dmp-q { margin: 0; font-size: 13.5px; line-height: 1.4; font-weight: 500; max-width: 90%; }
+.dmp-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.dmp-s { border: 1.5px solid var(--line); border-radius: 6px; background: var(--surface); padding: 7px 9px; display: flex; flex-direction: column; gap: 1px; }
+.dmp-s small { font-size: 9.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.dmp-s b { font-size: 18px; font-weight: 500; letter-spacing: -0.02em; }
+.dmp-s.ok { border-color: rgba(40, 140, 90, 0.55); background: #f1f9f4; }
+.dmp-s.low { border-color: #ecd08a; background: #fdf7e6; }
+.dmp-s.miss b { color: var(--muted); }

@@ -65,6 +65,32 @@ function NutPreview() {
   );
 }
 
+// Real ranks for one question of the DocMind test set (q03 in public/docmind/demo.json): where the passage with the answer ended up at each stage.
+const DM_STEPS: { label: string; rank: number | null }[] = [
+  { label: "Keywords", rank: 4 },
+  { label: "Meaning", rank: null },
+  { label: "Merged", rank: 14 },
+  { label: "Re-read", rank: 2 },
+];
+function DocMindPreview() {
+  return (
+    <div className="thumb photo dmprev">
+      <span className="badge mono">Interactive demo</span>
+      <div className="dmp">
+        <p className="dmp-q">By how much does DPR beat Lucene-BM25 in top-20 passage retrieval accuracy?</p>
+        <div className="dmp-steps" aria-label="Rank of the answer passage at each stage: keywords 4, meaning not found, merged 14, re-read 2">
+          {DM_STEPS.map((x) => (
+            <span key={x.label} className={"dmp-s " + (x.rank == null ? "miss" : x.rank <= 5 ? "ok" : "low")} aria-hidden="true">
+              <small className="mono">{x.label}</small>
+              <b className="mono">{x.rank == null ? "n/a" : "#" + x.rank}</b>
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Work() {
   const [tab, setTab] = useState<Category>("featured");
   const shown = works.filter((w) => w.cats.includes(tab));
@@ -84,7 +110,7 @@ function Work() {
         {shown.map((w) => {
           const inner = (
             <>
-              {w.preview === "plate" ? <PlatePreview /> : w.preview === "nut" ? <NutPreview /> : <Thumb kind={w.thumb} />}
+              {w.preview === "plate" ? <PlatePreview /> : w.preview === "nut" ? <NutPreview /> : w.preview === "docmind" ? <DocMindPreview /> : <Thumb kind={w.thumb} />}
               <div className="card-body">
                 <div className="meta mono">{w.meta}</div>
                 <h3>{w.title}</h3>

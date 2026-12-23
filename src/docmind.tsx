@@ -195,30 +195,64 @@ function Lists({ d, q }: { d: Demo; q: Question }) {
         })}
       </ol>
       {rows.length < 10 && <p className="note">Only {rows.length} rows in this stage.</p>}
+      {(q.gold_rank.reranked == null || q.gold_rank.reranked > d.meta.final_top_k) && (
+        <details className="dm-reveal">
+          <summary>The answer passage did not make the final top {d.meta.final_top_k}. See where it was.</summary>
+          {q.gold_chunks.slice(0, 2).map((g) => {
+            const c = d.chunks[String(g)];
+            return c ? (
+              <div className="dm-open" key={g}>
+                <b>{short(c.source)}, page {c.page}</b>
+                <p style={{ margin: "6px 0 0" }}><Passage text={c.text} phrase={q.gold_phrase} terms={[]} /></p>
+              </div>
+            ) : null;
+          })}
+        </details>
+      )}
     </>
   );
+}
+
+/* The recorded answers are markdown-ish: **bold**, "* " bullets, [n] or 【n】 citations and a trailing "**Sources**" block. */
+function cleanAnswer(raw: string) {
+  const body = raw.split(/\*\*Sources\*\*/)[0];
+  return body.replace(/[\u202f\u00a0]/g, " ").replace(/\u2011/g, "-").trim();
 }
 
 function Answer({ d, q }: { d: Demo; q: Question }) {
   const [cite, setCite] = useState<number | null>(null);
   useEffect(() => setCite(null), [q.id]);
   if (!q.answer) return null;
-  const parts = q.answer.split(/(\[\d+\])/g);
   const id = cite != null ? q.final[cite - 1] : null;
   const c = id != null ? d.chunks[String(id)] : null;
+
+  const inline = (text: string, key: string) =>
+    text.split(/(\*\*[^*]+\*\*|\[\d+\]|\u3010\d+\u3011)/g).filter(Boolean).map((p, i) => {
+      const bold = p.match(/^\*\*([^*]+)\*\*$/);
+      if (bold) return <b key={key + i}>{bold[1]}</b>;
+      const m = p.match(/^(?:\[(\d+)\]|\u3010(\d+)\u3011)$/);
+      if (!m) return <Fragment key={key + i}>{p}</Fragment>;
+      const n = +(m[1] ?? m[2]);
+      if (n < 1 || n > q.final.length) return <Fragment key={key + i}>{p}</Fragment>;
+      return (
+        <button key={key + i} type="button" className="dm-cite mono" aria-label={`Show cited passage ${n}`} aria-pressed={cite === n} onClick={() => setCite(cite === n ? null : n)}>{n}</button>
+      );
+    });
+
+  const blocks = cleanAnswer(q.answer).split(/\n\s*\n/).filter(Boolean);
   return (
     <div className="panel" style={{ marginTop: 24 }}>
       <h3 className="mini" style={{ margin: 0 }}>Recorded answer</h3>
-      <p className="dm-answer">
-        {parts.map((p, i) => {
-          const m = p.match(/^\[(\d+)\]$/);
-          if (!m) return <Fragment key={i}>{p}</Fragment>;
-          const n = +m[1];
-          return (
-            <button key={i} type="button" className="dm-cite mono" aria-pressed={cite === n} onClick={() => setCite(cite === n ? null : n)}>{n}</button>
-          );
+      <div className="dm-answer">
+        {blocks.map((blk, bi) => {
+          const lines = blk.split("\n").map((l) => l.trim()).filter(Boolean);
+          const bullets = lines.filter((l) => /^[*-] /.test(l));
+          if (bullets.length === lines.length) {
+            return <ul key={bi}>{lines.map((l, li) => <li key={li}>{inline(l.replace(/^[*-] /, ""), `${bi}-${li}-`)}</li>)}</ul>;
+          }
+          return <p key={bi}>{inline(lines.join(" "), `${bi}-`)}</p>;
         })}
-      </p>
+      </div>
       {c && (
         <div className="dm-open" aria-live="polite">
           <b>{short(c.source)}, page {c.page}</b>
@@ -226,7 +260,7 @@ function Answer({ d, q }: { d: Demo; q: Question }) {
         </div>
       )}
       <p className="note" style={{ fontSize: 13.5 }}>
-        Written by {d.meta.llm_model ?? "an LLM"} from the five re-read passages, recorded once. Click a number to see the passage it cites.
+        Written by {d.meta.llm_model ?? "an LLM"} from the five re-read passages and recorded once. Click a number to see the passage it cites.
       </p>
     </div>
   );
@@ -291,6 +325,7 @@ function App() {
   if (err) return <div className="wrap tpl"><p className="note">The demo data could not be loaded. <a className="lnk" href={base}>Back to site</a></p></div>;
   if (!d || !q) return <div className="wrap tpl"><p className="note">Loading…</p></div>;
   const m = d.meta;
+  const missAll = d.questions.filter((x) => Object.values(x.gold_rank).every((r) => r == null)).length;
 
   return (
     <div className="wrap tpl">
@@ -361,8 +396,9 @@ function App() {
         <ul>
           <li><b>Recorded, not live.</b> The search runs offline in the repository's own code. This page replays what it returned on {m.generated}.</li>
           <li><b>A small test.</b> {d.benchmark.n_questions} questions I wrote, over {m.docs.length} related papers. It compares the setups on this corpus; it is not a general claim about hybrid search.</li>
+          <li><b>Some questions are missed by every method.</b> {missAll} of {d.benchmark.n_questions} answer passages never reached the top 20 in any stage. Most are paraphrases with little word overlap, which is hard for both keyword and small embedding models.</li>
           <li><b>What counts as a hit.</b> A passage is a hit if it contains the answer phrase for that question. A different passage could also answer it, so the score can be conservative.</li>
-          <li><b>Answers vary.</b> LLM answers were generated once at low temperature. Running it again may word things differently.</li>
+          <li><b>Answers vary.</b> LLM answers were generated once at temperature 0.1. Running it again may word things differently, and a cited number is only as good as the passage it cites.</li>
           <li><b>Sources.</b> {m.docs.map((x, i) => (
             <Fragment key={x.source}>
               {i > 0 && "; "}
