@@ -38,7 +38,7 @@ const TONE: Record<string, string> = { g: "ok", m: "warn", d: "bad", u: "idle" }
 // Real test plate with the model's tile labels drawn on top, used as this project's thumbnail.
 function PlatePreview() {
   return (
-    <div className="thumb photo">
+    <div className="thumb photo fill">
       <span className="badge mono">Interactive demo</span>
       <div className="specimen">
         <img src={`${base}tpl/plates/13.jpg`} alt="Microscope image of a printed plate with each tile coloured by the model's prediction" width={420} height={420} loading="lazy" />
@@ -52,15 +52,17 @@ function PlatePreview() {
   );
 }
 
-// A real test image with the model's heatmap on top, used as this project's thumbnail.
+// A real test image with the model's heatmap on top, filling the whole panel.
 function NutPreview() {
   return (
-    <div className="thumb photo">
+    <div className="thumb photo fill">
       <span className="badge mono">Interactive demo</span>
+      <i className="br tl" /><i className="br tr" /><i className="br bl" /><i className="br brr" />
       <div className="specimen nutcard">
         <img src={`${base}anomaly/img/scratch-013.jpg`} alt="A metal nut with the detector's heatmap marking the scratch" width={420} height={420} loading="lazy" />
         <HeatCanvas src={`${base}anomaly/img/scratch-013-heat.png`} kind="heat" />
       </div>
+      <span className="fill-cap mono"><i aria-hidden="true" />Orange: where it sees a flaw</span>
     </div>
   );
 }
@@ -159,10 +161,17 @@ function Work() {
           const inner = (
             <>
               {w.preview === "plate" ? <PlatePreview /> : w.preview === "nut" ? <NutPreview /> : w.preview === "docmind" ? <DocMindPreview /> : w.preview === "loop" ? <LoopPreview /> : w.preview === "sap" ? <SapPreview /> : <Thumb kind={w.thumb} />}
+              {w.stat && (
+                <div className="stat-band">
+                  <b className="mono">{w.stat.n}</b>
+                  <span>{w.stat.t}</span>
+                </div>
+              )}
               <div className="card-body">
                 <div className="meta mono">{w.meta}</div>
                 <h3>{w.title}</h3>
-                <p className="outcome">{w.outcome}</p>
+                {w.role && <p className="role">{w.role}</p>}
+                <p className="blurb">{w.blurb ?? w.outcome}</p>
                 <div className="tags">
                   {w.tags.map((t) => (
                     <span key={t} className="tag mono">{t}</span>
