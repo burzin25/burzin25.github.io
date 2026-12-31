@@ -995,3 +995,29 @@ body { background: #fff; }
 .tab[data-cat="cv"] { border-color: #b7c7c2; }
 @media (max-width: 720px) { .apps { margin-top: 64px; padding: 48px 0 56px; } }
 main { overflow-x: clip; }
+
+/* ===== smooth section transitions: each band fades in from the previous colour ===== */
+.hero-band { border-bottom: 0; }
+#impact, #work, #how, #experience, #skills {
+  background: none; box-shadow: none; clip-path: none; position: relative; isolation: isolate;
+}
+#impact::before, #work::before, #how::before, #experience::before, #skills::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -100vmax; right: -100vmax; height: auto;
+  background: linear-gradient(180deg, var(--prev) 0, var(--band) 200px, var(--band) 100%);
+}
+#impact { --prev: #F0F4F8; --band: #E5EDF2; }
+#work { --prev: #E5EDF2; --band: #fff; }
+#how { --prev: #fff; --band: #DCE7E3; }
+#experience { --prev: #DCE7E3; --band: #fff; }
+#skills { --prev: #fff; --band: #E5EDF2; padding-bottom: 200px; }
+#skills::before { background: linear-gradient(180deg, var(--prev) 0, var(--band) 200px, var(--band) calc(100% - 200px), #1B2631 100%); }
+@media (max-width: 720px) {
+  #skills { padding-bottom: 140px; }
+  #impact::before, #work::before, #how::before, #experience::before, #skills::before { background-size: 100% 100%; }
+}
+.apps { background: none; box-shadow: none; clip-path: none; isolation: isolate; padding: 112px 0 112px; margin-top: 40px; }
+.apps::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -100vmax; right: -100vmax;
+  background: linear-gradient(180deg, #fff 0, #DCE8EE 110px, #DCE8EE calc(100% - 110px), #fff 100%);
+}
+@media (max-width: 720px) { .apps { padding: 80px 0 80px; margin-top: 24px; } }
