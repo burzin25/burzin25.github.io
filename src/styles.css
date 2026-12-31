@@ -1,12 +1,12 @@
 :root {
-  --paper: #f4f7fb;
+  --paper: #f2faf8;
   --surface: #ffffff;
-  --ink: #0b1b33;
-  --muted: #4f6078;
-  --line: #d6dfec;
-  --accent: #1f5fbf;
-  --accent-dark: #174a94;
-  --accent-tint: #eef3fb;
+  --ink: #0a2a33;
+  --muted: #4a6670;
+  --line: #d3e8e4;
+  --accent: #0a7284;
+  --accent-dark: #075666;
+  --accent-tint: #e3f5f1;
   --bad: #c23a14;
   --bad-tint: var(--accent-tint);
   --on-accent: #ffffff;
@@ -455,7 +455,7 @@ a.card:hover { border-color: var(--ink); }
 .lp-node b { font-size: 16px; font-weight: 600; }
 .lp-node small { font-size: 11px; color: var(--muted); letter-spacing: 0.02em; }
 .lp-node.on { opacity: 1; border-style: solid; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(15, 20, 25, 0.06); }
-.lp-node.exit.on { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(31, 95, 191, 0.12); }
+.lp-node.exit.on { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(10, 114, 132, 0.14); }
 .lp-arrow { align-self: center; color: var(--muted); font-size: 18px; }
 .lp-ctl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
 .lp-ctl .act:disabled { opacity: 0.4; cursor: default; }
@@ -671,7 +671,7 @@ a.card:hover { border-color: var(--ink); }
 .card:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(15, 20, 25, 0.08), 0 18px 36px -10px rgba(15, 20, 25, 0.26); }
 a.card:hover { border-color: #aab3b6; }
 @media (prefers-reduced-motion: reduce) { .card:hover { transform: none; } }
-.stat-band { background: var(--accent-tint); border-top: 1px solid rgba(31, 95, 191, 0.16); border-bottom: 1px solid rgba(31, 95, 191, 0.16); padding: 14px 28px; gap: 2px 12px; align-items: center; }
+.stat-band { background: var(--accent-tint); border-top: 1px solid rgba(10, 114, 132, 0.18); border-bottom: 1px solid rgba(10, 114, 132, 0.18); padding: 14px 28px; gap: 2px 12px; align-items: center; }
 .stat-band b { font-size: 26px; font-weight: 500; letter-spacing: -0.02em; }
 .stat-band span { font-size: 14px; line-height: 1.4; color: #3a2018; flex: 1 1 150px; }
 .card-body { padding: 22px 28px 24px; gap: 8px; background: var(--surface); }
