@@ -135,7 +135,7 @@ function Work() {
       <p className="lede">Start with Featured, or filter by kind of work.</p>
       <div className="tabs" role="group" aria-label="Filter projects by kind of work">
         {tabs.map((t) => (
-          <button key={t.id} type="button" className="tab" aria-pressed={tab === t.id} onClick={() => setTab(t.id)}>
+          <button key={t.id} type="button" className="tab" data-cat={t.id} aria-pressed={tab === t.id} onClick={() => setTab(t.id)}>
             {t.label}
             <small className="mono">{works.filter((w) => w.cats.includes(t.id)).length}</small>
           </button>
@@ -143,7 +143,8 @@ function Work() {
       </div>
       <div className="pgrid">
         {shown.map((w) => (
-          <article key={w.title} className="pc">
+          <article key={w.title} className="pc" data-cat={w.cats.find((x) => x !== "featured") ?? "featured"}>
+            <span className="pc-cat mono">{tabs.find((t) => t.id === (w.cats.find((x) => x !== "featured") ?? "featured"))?.label}</span>
             <h3>{w.name}</h3>
             <div className="pc-meta mono">{w.meta}</div>
             <p className="pc-desc">{w.blurb ?? w.outcome}</p>
