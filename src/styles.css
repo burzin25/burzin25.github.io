@@ -980,3 +980,18 @@ body { background: #fff; }
 .hero .btn:not(.alt) { background: #1B2631; box-shadow: 0 10px 24px rgba(27,38,49,.28); }
 .hero .btn:not(.alt):hover { background: #3F4E4F; }
 .contact { background: #1B2631; }
+
+/* stronger section cues */
+:root { --mist-deep: #E5EDF2; --edge: #A5C8D6; }
+#impact { --band: var(--mist-deep); }
+#skills { --band: var(--mist-deep); }
+#impact, #work, #how, #experience, #skills { position: relative; }
+#impact::before, #work::before, #how::before, #experience::before, #skills::before {
+  content: ""; position: absolute; top: 0; left: -100vmax; right: -100vmax; height: 4px; background: var(--edge);
+}
+/* apps subsection gets its own band inside Selected work */
+.apps { position: relative; margin-top: 96px; padding: 72px 0 80px; border-top: 0; background: #DCE8EE; box-shadow: 0 0 0 100vmax #DCE8EE; clip-path: inset(0 -100vmax); }
+.ap-panel { background: #fff; }
+.tab[data-cat="cv"] { border-color: #b7c7c2; }
+@media (max-width: 720px) { .apps { margin-top: 64px; padding: 48px 0 56px; } }
+main { overflow-x: clip; }
