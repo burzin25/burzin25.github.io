@@ -1,4 +1,4 @@
-import { StrictMode, useState } from "react";
+import { StrictMode, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
@@ -79,13 +79,54 @@ function ShotPreview({ id }: { id: string }) {
   return (
     <div className="thumb photo shot">
       <span className="badge mono">Interactive demo</span>
-      <img src={`${base}${s.src}`} alt={s.alt} width={960} height={600} loading="lazy" />
+      <img src={`${base}${s.src}`} alt={s.alt} width={960} height={558} loading="lazy" />
     </div>
+  );
+}
+
+function QuickView({ w, onClose }: { w: (typeof works)[number]; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (d && !d.open) d.showModal();
+  }, []);
+  const media =
+    w.preview === "plate" ? <PlatePreview /> : w.preview === "nut" ? <NutPreview /> : w.preview && w.preview in SHOTS ? <ShotPreview id={w.preview} /> : null;
+  return (
+    <dialog
+      ref={ref}
+      className="qv"
+      aria-labelledby="qv-title"
+      onClose={onClose}
+      onClick={(e) => { if (e.target === ref.current) ref.current?.close(); }}
+    >
+      <div className="qv-panel">
+        <button type="button" className="qv-x" aria-label="Close quick view" onClick={() => ref.current?.close()}>×</button>
+        <div className="qv-meta mono">{w.meta}</div>
+        <h3 id="qv-title">{w.name}</h3>
+        <p className="qv-lead">{w.blurb ?? w.outcome}</p>
+        {w.role && <p className="qv-role">{w.role}</p>}
+        {media && <div className="qv-media">{media}</div>}
+        <h4 className="qv-h">Highlights</h4>
+        <ul className="qv-list">
+          {w.highlights.map((h) => <li key={h}>{h}</li>)}
+        </ul>
+        <div className="tags">{w.tags.map((t) => <span key={t} className="tag mono">{t}</span>)}</div>
+        {w.note && <p className="qv-note">{w.note}</p>}
+        {(w.demo || w.href) && (
+          <div className="qv-actions">
+            {w.demo && <a href={`${base}${w.demo}`} className="demo-btn">Open the interactive demo →</a>}
+            {w.href && <a href={w.href} className="lnk" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>}
+          </div>
+        )}
+      </div>
+    </dialog>
   );
 }
 
 function Work() {
   const [tab, setTab] = useState<Category>("featured");
+  const [open, setOpen] = useState<(typeof works)[number] | null>(null);
   const shown = works.filter((w) => w.cats.includes(tab));
   return (
     <section id="work" className="wrap section" aria-labelledby="work-h">
@@ -99,42 +140,23 @@ function Work() {
           </button>
         ))}
       </div>
-      <div className="grid">
-        {shown.map((w) => {
-          const inner = (
-            <>
-              {w.preview === "plate" ? <PlatePreview /> : w.preview === "nut" ? <NutPreview /> : w.preview && w.preview in SHOTS ? <ShotPreview id={w.preview} /> : null}
-              <div className="card-body">
-                <div className="meta mono">{w.meta}</div>
-                <h3>{w.title}</h3>
-                {w.role && <p className="role">{w.role}</p>}
-                <p className="blurb">{w.blurb ?? w.outcome}</p>
-                <div className="tags">
-                  {w.tags.map((t) => (
-                    <span key={t} className="tag mono">{t}</span>
-                  ))}
-                </div>
-                {w.demo ? (
-                  <div className="repo mono links">
-                    <a href={`${base}${w.demo}`} className="demo-btn">Try the interactive demo →</a>
-                    {w.href && <a href={w.href} className="lnk muted" target="_blank" rel="noopener noreferrer">GitHub ↗</a>}
-                  </div>
-                ) : (
-                  w.hasRepo && <div className="repo mono">View on GitHub →</div>
-                )}
-              </div>
-            </>
-          );
-          if (w.demo) return <article key={w.title} className="card">{inner}</article>;
-          return w.href ? (
-            <a key={w.title} href={w.href} className="card" target="_blank" rel="noopener noreferrer" aria-label={`${w.title}, opens GitHub`}>
-              {inner}
-            </a>
-          ) : (
-            <article key={w.title} className="card">{inner}</article>
-          );
-        })}
+      <div className="pgrid">
+        {shown.map((w) => (
+          <article key={w.title} className="pc">
+            <h3>{w.name}</h3>
+            <div className="pc-meta mono">{w.meta}</div>
+            <p className="pc-desc">{w.blurb ?? w.outcome}</p>
+            <div className="tags">{w.tags.map((t) => <span key={t} className="tag mono">{t}</span>)}</div>
+            <div className="pc-foot">
+              <button type="button" className="pc-btn" onClick={() => setOpen(w)} aria-haspopup="dialog">
+                Quick view<span aria-hidden="true">→</span><span className="vh">: {w.name}</span>
+              </button>
+              {w.demo && <span className="pc-demo mono">Live demo</span>}
+            </div>
+          </article>
+        ))}
       </div>
+      {open && <QuickView w={open} onClose={() => setOpen(null)} />}
       <p className="more">
         <a href={links.github} className="lnk" target="_blank" rel="noopener noreferrer">More projects on GitHub →</a>
       </p>
