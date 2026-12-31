@@ -783,3 +783,43 @@ body { background: radial-gradient(900px 420px at 78% -60px, rgba(37, 99, 235, 0
   .hero .cta { align-self: stretch; flex-direction: column; }
   .hero .cta .btn { width: 100%; text-align: center; }
 }
+
+/* impact dashboard: Power BI style tiles on a light canvas */
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.im-section { padding-top: 96px; }
+.im-section h2 { font-size: 40px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 600; margin-bottom: 12px; }
+.im-canvas { background: #eaf3f7; border: 1px solid rgba(14, 116, 144, 0.14); border-radius: 24px; padding: 20px; }
+.im-slicer { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.im-chip { font: inherit; font-size: 14px; font-weight: 500; color: #26505c; background: #fff; border: 1px solid rgba(14, 116, 144, 0.2); border-radius: 999px; padding: 8px 16px; cursor: pointer; min-height: 40px; }
+.im-chip:hover { border-color: #0e7490; }
+.im-chip.on { background: #0e7490; border-color: #0e7490; color: #fff; }
+.im-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 14px; }
+.im-tile { background: #fff; border: 1px solid #dbe7ee; border-radius: 16px; padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
+.im-tile header { display: flex; flex-direction: column; gap: 2px; padding-bottom: 10px; border-bottom: 1px solid #eef3f6; margin-bottom: 6px; }
+.im-tile .d { font-size: 13px; font-weight: 600; color: #0b5d73; }
+.im-tile .s { font-size: 11px; color: var(--muted); letter-spacing: 0.02em; }
+.im-tile .kpi { font-size: 40px; line-height: 1.05; font-weight: 600; letter-spacing: -0.035em; color: #06303c; font-variant-numeric: tabular-nums; }
+.im-tile p { font-size: 14px; line-height: 1.4; color: var(--muted); margin: 0 0 8px; }
+.im-vis { margin-top: auto; display: flex; flex-direction: column; gap: 7px; padding-top: 6px; }
+.im-bar { display: grid; grid-template-columns: 48px minmax(0, 1fr) 54px; align-items: center; gap: 8px; font-size: 12.5px; }
+.im-bar .l { color: var(--muted); }
+.im-bar .track { height: 10px; background: #eef3f6; border-radius: 999px; overflow: hidden; }
+.im-bar .track i { display: block; height: 100%; min-width: 6px; background: #8ea3b4; border-radius: 999px; }
+.im-bar.after .track i { background: #0e7490; }
+.im-bar b { text-align: right; font-size: 12.5px; font-weight: 500; color: var(--ink); }
+.im-axis { font-size: 11.5px; color: var(--muted); }
+.im-donut { flex-direction: row; align-items: center; gap: 14px; }
+.im-donut b { display: block; font-size: 20px; font-weight: 600; color: #06303c; }
+.im-donut span { font-size: 12.5px; color: var(--muted); }
+.im-dots { display: grid; grid-template-columns: repeat(10, 12px); gap: 7px; }
+.im-dots i { width: 12px; height: 12px; border-radius: 50%; background: #0e7490; }
+.im-more { font-size: 13.5px; font-weight: 500; color: #0b5d73; margin-top: 10px; }
+@media (max-width: 720px) {
+  .im-section { padding-top: 64px; }
+  .im-section h2 { font-size: 32px; }
+  .im-canvas { padding: 14px; border-radius: 18px; }
+  .im-slicer { flex-wrap: nowrap; overflow-x: auto; margin: 0 -14px 14px; padding: 2px 14px; }
+  .im-chip { white-space: nowrap; flex: none; }
+  .im-grid { grid-template-columns: 1fr; }
+  .im-tile .kpi { font-size: 36px; }
+}

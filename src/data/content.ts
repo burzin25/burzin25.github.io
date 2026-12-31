@@ -91,3 +91,22 @@ export const links = {
   github: "https://github.com/burzin25",
   booking: "https://calendly.com/burzinwadia25/30min",
 };
+
+export type ImpactVisual =
+  | { kind: 'bars'; axis: string; rows: { label: string; v: number; text: string }[] }
+  | { kind: 'donut'; value: number; total: number; caption: string }
+  | { kind: 'dots'; n: number; caption: string };
+
+export const impactDomains = ['Computer Vision', 'Industrial Automation', 'Data Engineering', 'Analytics', 'Machine Learning', 'GenAI'] as const;
+export type ImpactDomain = (typeof impactDomains)[number];
+
+export const impact: { domain: ImpactDomain; source: string; kpi: string; caption: string; visual: ImpactVisual; demo?: string }[] = [
+  { domain: 'Industrial Automation', source: 'Wieland', kpi: '95%+', caption: 'faster good or bad verdict on copper tubes, with an offline machine vision station', visual: { kind: 'bars', axis: 'Time to a verdict, before = 100', rows: [{ label: 'Before', v: 100, text: '100' }, { label: 'After', v: 5, text: 'under 5' }] } },
+  { domain: 'Computer Vision', source: 'Personal project', kpi: '91 of 93', caption: 'defective metal nuts caught, with 0 of 22 good parts flagged', visual: { kind: 'donut', value: 91, total: 93, caption: 'caught' }, demo: 'anomaly/' },
+  { domain: 'Data Engineering', source: 'Wieland', kpi: '88%', caption: 'less time for the daily SAP data update, now run by operators', visual: { kind: 'bars', axis: 'Time per update, before = 100', rows: [{ label: 'Before', v: 100, text: '100' }, { label: 'After', v: 12, text: '12' }] } },
+  { domain: 'Data Engineering', source: 'Balaji Telefilms', kpi: '80%', caption: 'faster reporting after building an AWS data pipeline', visual: { kind: 'bars', axis: 'Reporting time, before = 100', rows: [{ label: 'Before', v: 100, text: '100' }, { label: 'After', v: 20, text: '20' }] } },
+  { domain: 'Analytics', source: 'Wieland', kpi: '30+', caption: 'people read my Power BI reports every week, across 8 departments', visual: { kind: 'dots', n: 30, caption: 'One dot is one weekly reader' } },
+  { domain: 'Analytics', source: 'UIUC internship', kpi: '70%', caption: 'less time to decide, with KPI dashboards in Power BI', visual: { kind: 'bars', axis: 'Time to decide, before = 100', rows: [{ label: 'Before', v: 100, text: '100' }, { label: 'After', v: 30, text: '30' }] } },
+  { domain: 'Machine Learning', source: 'Scott Poonawala', kpi: '33%', caption: 'shorter production cycle from 3 deployed predictive models', visual: { kind: 'bars', axis: 'Cycle time, before = 100', rows: [{ label: 'Before', v: 100, text: '100' }, { label: 'After', v: 67, text: '67' }] } },
+  { domain: 'GenAI', source: 'Personal project', kpi: '70%', caption: 'right passage in the top 5, up from 47% after adding a re-read step', visual: { kind: 'bars', axis: 'Hit rate on a 30-question test', rows: [{ label: 'Before', v: 47, text: '47%' }, { label: 'After', v: 70, text: '70%' }] }, demo: 'docmind/' }
+];

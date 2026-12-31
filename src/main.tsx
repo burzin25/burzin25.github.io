@@ -3,7 +3,8 @@ import { createRoot } from "react-dom/client";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
 import "./styles.css";
-import { tabs, works, results, steps, jobs, learn, skills, links, type Category } from "./data/content";
+import Impact from "./components/Impact";
+import { tabs, works, steps, jobs, learn, skills, links, type Category } from "./data/content";
 import Thumb from "./components/Thumb";
 import { plates } from "./data/tpl";
 import HeatCanvas from "./components/HeatCanvas";
@@ -250,16 +251,7 @@ function App() {
           </div>
         </section>
 
-        <section className="results" aria-label="Results">
-          <div className="wrap">
-            {results.map((r) => (
-              <div key={r.n} className="result">
-                <b>{r.n}</b>
-                <span>{r.t}</span>
-              </div>
-            ))}
-          </div>
-        </section>
+        <Impact />
 
         <Work />
 
