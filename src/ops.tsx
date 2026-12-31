@@ -93,7 +93,7 @@ function Hist() {
   const max = Math.max(...X.hist);
   const bw = (W - L - R) / nb;
   const y = (v: number) => T + (1 - v / max) * (H - T - B);
-  const order: [string, string][] = [["Maximum_Load", "#0A2A33"], ["Medium_Load", "#7a8591"], ["Light_Load", "#c9cfd2"]];
+  const order: [string, string][] = [["Maximum_Load", "#0F172A"], ["Medium_Load", "#7a8591"], ["Light_Load", "#c9cfd2"]];
   const bt = X.bytype as Record<string, number[]>;
   return (
     <svg className="chart op-ch" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Histogram of 15-minute usage readings across the year, split by load type">
@@ -463,7 +463,7 @@ function DataTab() {
         <h3 className="sp-t">1 · Usage has two modes</h3>
         <Hist />
         <p className="op-leg">
-          <span><i className="op-sw" style={{ background: "#0A2A33" }} />Maximum load</span>
+          <span><i className="op-sw" style={{ background: "#0F172A" }} />Maximum load</span>
           <span><i className="op-sw" style={{ background: "#7a8591" }} />Medium load</span>
           <span><i className="op-sw" style={{ background: "#c9cfd2" }} />Light load</span>
         </p>
