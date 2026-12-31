@@ -206,11 +206,11 @@ function App() {
   const [step, setStep] = useState<StepId>(() => steps.find((s) => "#" + s.id === window.location.hash)?.id ?? "train");
   const i = steps.findIndex((s) => s.id === step);
   return (
-    <div className="wrap tpl">
-      <header className="rs-top">
+    <div className="wrap tpl" role="main">
+      <div className="rs-top">
         <a href={base} className="lnk">← Back to site</a>
         <span className="mono">Interactive walkthrough</span>
-      </header>
+      </div>
 
       <div className="tpl-head">
         <div className="eyebrow mono">Personal project · 2026</div>

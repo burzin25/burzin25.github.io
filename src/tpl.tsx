@@ -44,8 +44,8 @@ function DataStep() {
       </div>
       <p className="note">{active.note} {active.count.toLocaleString()} labelled images in this class.</p>
 
-      <h3 className="mini">Class balance</h3>
-      <div className="bal" role="img" aria-label={classes.map((c) => `${c.label} ${c.count}`).join(", ")}>
+      <h2 className="mini">Class balance</h2>
+      <div className="bal" role="group" aria-label={classes.map((c) => `${c.label} ${c.count}`).join(", ")}>
         {classes.map((c) => (
           <button key={c.id} type="button" className={"seg-bar " + (cls === c.id ? "on" : "")} style={{ flexGrow: c.count }} onClick={() => setCls(c.id)} aria-label={`${c.label}: ${c.count} images`} />
         ))}
@@ -263,11 +263,11 @@ function App() {
   const [step, setStep] = useState<StepId>("data");
   const i = steps.findIndex((s) => s.id === step);
   return (
-    <div className="wrap tpl">
-      <header className="rs-top">
+    <div className="wrap tpl" role="main">
+      <div className="rs-top">
         <a href={base} className="lnk">← Back to site</a>
         <span className="mono">Interactive walkthrough</span>
-      </header>
+      </div>
 
       <div className="tpl-head">
         <div className="eyebrow mono">Team project · UIUC ME 453 · 2023</div>

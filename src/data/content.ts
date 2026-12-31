@@ -67,7 +67,7 @@ export const jobs: { dates: string; role: string; org: string; points: string[] 
 export const learn = [
         { k: 'Education', t: 'MS Information Management, UIUC', d: 'Data Science and ML, 2022 to 2024' },
         { k: 'Education', t: 'BE Mechanical Engineering, Pune', d: '2014 to 2018' },
-        { k: 'Certification', t: 'AWS Cloud Practitioner', d: 'and Microsoft Azure Fundamentals' }
+        { k: 'Certification', t: 'Microsoft Azure Fundamentals', d: 'Verify on Microsoft Learn', href: 'https://learn.microsoft.com/en-us/users/burzinwadia-6705/credentials/ea9430edb7d7002c' }
       ];
 
 export const skills = [

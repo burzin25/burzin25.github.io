@@ -87,9 +87,9 @@ function conversation(run: Run, d: Data, upToStep: number, includeLast: boolean)
 function Chips({ msgs, sel, setSel }: { msgs: Msg[]; sel: number; setSel: (i: number) => void }) {
   return (
     <>
-      <div className="lp-chips" role="list" aria-label="Messages in the conversation">
+      <div className="lp-chips" role="group" aria-label="Messages in the conversation">
         {msgs.map((m, i) => (
-          <button key={i} type="button" role="listitem" className={"lp-chip " + m.role} aria-pressed={sel === i} title={m.title} onClick={() => setSel(i)}>
+          <button key={i} type="button" className={"lp-chip " + m.role} aria-pressed={sel === i} title={m.title} onClick={() => setSel(i)}>
             <span className="mono">{m.role === "tool" ? "T" : m.role[0].toUpperCase()}</span>
           </button>
         ))}
@@ -117,7 +117,7 @@ function Code({ d, phase }: { d: Data; phase: string | null }) {
   const shown = loopOnly(d);
   const indent = Math.min(...shown.map((l) => l.text.length - l.text.trimStart().length));
   return (
-    <pre className="lp-code" aria-label="The agent loop source code, with the running line highlighted">
+    <pre className="lp-code" tabIndex={0} aria-label="The agent loop source code, with the running line highlighted">
       {shown.map((l, i) => (
         <span key={i} className={"ln" + (phase && l.phase === phase ? " on" : "") + (l.phase ? " tagged" : "")}>
           {l.text.slice(indent).replace(/\s*#\s*(THINK|ACT|OBSERVE|EXIT|STATE)\s*$/, "")}
@@ -176,7 +176,7 @@ function Now({ d, run, m, sel, setSel }: { d: Data; run: Run; m: Micro; sel: num
     const msgs = conversation(run, d, -1, false);
     return (
       <>
-        <h3 className="lp-h">Start</h3>
+        <h2 className="lp-h">Start</h2>
         <p className="lead">The agent begins with two messages: the instructions, and the topic to research. The tools are described to the model, but nothing has run yet.</p>
         <Chips msgs={msgs} sel={Math.min(sel, msgs.length - 1)} setSel={setSel} />
       </>
@@ -292,11 +292,11 @@ function App() {
   const pick = (i: number) => { setRi(i); setMi(0); setPlay(false); };
 
   return (
-    <div className="wrap tpl">
-      <header className="rs-top">
+    <div className="wrap tpl" role="main">
+      <div className="rs-top">
         <a href={base} className="lnk">← Back to site</a>
         <span className="mono">Interactive demo</span>
-      </header>
+      </div>
 
       <div className="tpl-head">
         <div className="eyebrow mono">Personal project · agent loop from scratch · no framework</div>

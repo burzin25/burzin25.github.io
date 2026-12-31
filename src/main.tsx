@@ -9,6 +9,7 @@ import { plates } from "./data/tpl";
 import HeatCanvas from "./components/HeatCanvas";
 
 const base = import.meta.env.BASE_URL;
+const ROLE_MAILS = ["Data Scientist", "AI Engineer", "Forward Deployed Engineer"];
 
 function Header() {
   const [open, setOpen] = useState(false);
@@ -80,7 +81,7 @@ function DocMindPreview() {
       <span className="badge mono">Interactive demo</span>
       <div className="dmp">
         <p className="dmp-q">By how much does DPR beat Lucene-BM25 in top-20 passage retrieval accuracy?</p>
-        <div className="dmp-steps" aria-label="Rank of the answer passage at each stage: keywords 4, meaning not found, merged 14, re-read 2">
+        <div className="dmp-steps" role="group" aria-label="Rank of the answer passage at each stage: keywords 4, meaning not found, merged 14, re-read 2">
           {DM_STEPS.map((x) => (
             <span key={x.label} className={"dmp-s " + (x.rank == null ? "miss" : x.rank <= 5 ? "ok" : "low")} aria-hidden="true">
               <small className="mono">{x.label}</small>
@@ -105,7 +106,7 @@ function LoopPreview() {
       <span className="badge mono">Interactive demo</span>
       <div className="dmp">
         <p className="dmp-q">Research: the impact of coffee on cognitive productivity</p>
-        <div className="lpv" aria-label="Model calls 1 to 3: record facts, read the summary, write the answer. Prompt tokens grow from 112 to 430.">
+        <div className="lpv" role="group" aria-label="Model calls 1 to 3: record facts, read the summary, write the answer. Prompt tokens grow from 112 to 430.">
           {LP_ROWS.map((r) => (
             <div key={r.n} className="lpv-r" aria-hidden="true">
               <small className="mono">{r.n}</small>
@@ -132,7 +133,7 @@ function OpsPreview() {
       <span className="badge mono">Interactive demo</span>
       <div className="dmp">
         <p className="dmp-q">Investigate November 2018 and compare it with October</p>
-        <div className="dmp-steps three" aria-label="Computed by Python for November 2018: 2,880 readings, mean 29.9 kWh, top spike 157.2 kWh">
+        <div className="dmp-steps three" role="group" aria-label="Computed by Python for November 2018: 2,880 readings, mean 29.9 kWh, top spike 157.2 kWh">
           {OP_TILES.map((x) => (
             <span key={x.label} className="dmp-s ok" aria-hidden="true">
               <small className="mono">{x.label}</small>
@@ -152,7 +153,7 @@ function SapPreview() {
       <span className="badge mono">Interactive demo</span>
       <div className="dmp">
         <p className="dmp-q">From a daily copy-and-paste job to a guided run</p>
-        <div className="spv" aria-label="Six stages of a run: pre-checks, ERP session, plan dates, read, clean, merge">
+        <div className="spv" role="group" aria-label="Six stages of a run: pre-checks, ERP session, plan dates, read, clean, merge">
           {SP_STAGES.map((x, i) => (
             <span key={x} aria-hidden="true">
               <small className="mono">{String(i + 1).padStart(2, "0")}</small>
@@ -295,7 +296,7 @@ function App() {
               {learn.map((e) => (
                 <div key={e.t}>
                   <b>{e.t}</b>
-                  <span>{e.d}</span>
+                  {'href' in e && e.href ? <a className="lnk" href={e.href} target="_blank" rel="noopener noreferrer">{e.d} →</a> : <span>{e.d}</span>}
                 </div>
               ))}
             </div>
@@ -323,6 +324,12 @@ function App() {
             <a href={links.linkedin} className="lnk" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href={links.github} className="lnk" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href={`${base}resume/`} className="lnk">Résumé</a>
+          </div>
+          <div className="roles">
+            <span className="mono">Hiring for a role? Start an email</span>
+            {ROLE_MAILS.map((r) => (
+              <a key={r} className="lnk" href={`mailto:${links.email}?subject=${encodeURIComponent(r + " role: Burzin Wadia")}&body=${encodeURIComponent("Hi Burzin,\n\nCompany:\nRole and location:\nLink to the job description:\n")}`}>{r}</a>
+            ))}
           </div>
           <div className="foot mono">Burzin Wadia · Chicago area</div>
         </div>

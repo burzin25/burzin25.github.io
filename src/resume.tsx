@@ -7,6 +7,11 @@ import { jobs, learn, skills, resumeProjects, links } from "./data/content";
 
 const base = import.meta.env.BASE_URL;
 const SUBJECT = "Burzin Wadia résumé";
+const ROLES = [
+  { label: "Data Scientist", file: "Burzin_Wadia_Resume_Data_Scientist.pdf" },
+  { label: "AI Engineer", file: "Burzin_Wadia_Resume_AI_Engineer.pdf" },
+  { label: "Forward Deployed Engineer", file: "Burzin_Wadia_Resume_Forward_Deployed_Engineer.pdf" },
+];
 
 function copyText(text: string): Promise<void> {
   if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(text);
@@ -49,6 +54,12 @@ function Share() {
         {canShare && (
           <button type="button" className="act" onClick={() => navigator.share({ title: SUBJECT, url }).catch(() => {})}>Share</button>
         )}
+      </div>
+      <div className="roles">
+        <span className="mono">Versions for a role</span>
+        {ROLES.map((r) => (
+          <a key={r.file} className="lnk" href={`${base}${r.file}`} download={r.file}>{r.label}</a>
+        ))}
       </div>
       <div className="addr">
         <span className="mono">{url}</span>
@@ -108,7 +119,7 @@ function App() {
           {learn.map((e) => (
             <div key={e.t} className="ritem">
               <b>{e.t}</b>
-              <span>{e.d}</span>
+              {'href' in e && e.href ? <a className="lnk" href={e.href} target="_blank" rel="noopener noreferrer">{e.d} →</a> : <span>{e.d}</span>}
             </div>
           ))}
 

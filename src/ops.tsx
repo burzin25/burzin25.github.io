@@ -195,10 +195,10 @@ function StageBody({ id, step }: { id: string; step: number }) {
           </tbody>
         </table>
         {cmpOk ? (
-          <p className="note" style={{ margin: 0 }}>The comparison window is worked out in code: the same length as the window, ending where the window starts.</p>
+          <p className="note" style={{ margin: 0 }}>The comparison window is worked out in code: the same length as the window, ending one minute before the window starts, with the same filters.</p>
         ) : (
           <p className="sp-result bad">
-            The planner chose a comparison window in December 2022, but the data only covers 2018. Zero rows match, so the comparison is skipped and the report says “Insufficient data for comparison.” This is one of the gaps listed under Guardrails.
+            The planner chose a comparison window in December 2022, but the data only covers 2018. Zero rows match, so the comparison is skipped and the report says “Insufficient data for comparison.” This run was recorded before the planner's instructions were fixed. See Guardrails.
           </p>
         )}
       </div>
@@ -318,7 +318,7 @@ function Ask() {
   return (
     <>
       <div className="panel">
-        <h3 className="mini" style={{ margin: 0 }}>Pick a question</h3>
+        <h2 className="mini" style={{ margin: 0 }}>Pick a question</h2>
         <div className="seg" role="group" aria-label="Question">
           {RUN_LIST.map((x) => (
             <button key={x.id} type="button" aria-pressed={id === x.id} onClick={() => { setId(x.id); setStep(0); }}>{x.label}</button>
@@ -359,10 +359,10 @@ function KV({ rows }: { rows: [string, string][] }) {
   );
 }
 
-function Guard({ title, q, from, to, why, gap, fix }: { title: string; q?: string; from: [string, string][]; to: [string, string][]; why: string; gap?: boolean; fix?: string }) {
+function Guard({ title, q, from, to, why, gap, fixed, fix }: { title: string; q?: string; from: [string, string][]; to: [string, string][]; why: string; gap?: boolean; fixed?: string; fix?: string }) {
   return (
-    <div className={`panel op-guard ${gap ? "gap" : ""}`}>
-      <h3 className="sp-t">{gap ? "Known gap" : "Works"} · {title}</h3>
+    <div className={`panel op-guard ${gap ? "gap" : ""} ${fixed ? "fixed" : ""}`}>
+      <h3 className="sp-t">{fixed ?? (gap ? "Still open" : "Works")} · {title}</h3>
       {q && <p className="note" style={{ margin: 0 }}>Question: “{q}”</p>}
       <div className="op-io">
         <div><h4 className="mini">Goes in</h4><KV rows={from} /></div>
@@ -370,7 +370,7 @@ function Guard({ title, q, from, to, why, gap, fix }: { title: string; q?: strin
         <div><h4 className="mini">Comes out</h4><KV rows={to} /></div>
       </div>
       <p className="note" style={{ margin: 0 }}>{why}</p>
-      {fix && <p className="sp-result bad" style={{ margin: 0 }}><b>What I'd change:</b> {fix}</p>}
+      {fix && <p className="sp-result bad" style={{ margin: 0 }}><b>What's still open:</b> {fix}</p>}
     </div>
   );
 }
@@ -415,26 +415,25 @@ function Guards() {
         why="The file only covers 2018. With zero rows the run stops with a message. It doesn't ask the model to write a report about nothing."
       />
 
-      <h2 className="sp-h">Gaps I found by running it</h2>
+      <h2 className="sp-h">Gaps I found, and what happened to them</h2>
+      <p className="note" style={{ margin: 0 }}>I found these by running the project's code on real inputs. I then fixed them in the repo and added tests that fail on the old code. The numbers below are from the fixed code.</p>
       <Guard
-        gap title="a filter the question did ask for is dropped" q={hy.question}
-        from={[["Planner returned", "load type: Maximum_Load"]]} to={[["Load type after the check", "any"]]}
-        why="The check looks for “maximum load” or “maximum_load” in the question. A hyphen slips through, so a correct filter is thrown away. That is the safe direction, but the answer then covers the wrong rows."
-        fix="Normalise hyphens, underscores and spaces before matching, and add a test for each spelling."
+        fixed="Fixed" title="a filter the question did ask for was dropped" q={hy.question}
+        from={[["Planner returned", "load type: Maximum_Load"]]} to={[["Load type after the check", hy.after.load_type ?? "any"]]}
+        why="The check looked for “maximum load” or “maximum_load” in the question, so a hyphen threw a correct filter away. The answer then covered the wrong rows. Hyphens, underscores and spaces are now treated alike, and a test covers each spelling."
       />
       <Guard
-        gap title="a comparison window outside the data"
+        gap fixed="Partly fixed" title="a comparison window outside the data"
         from={[["Planner returned", "compare with 2022-12-01 to 2022-12-31"], ["Data covers", `${X.span[0]} to ${X.span[1]}`]]}
         to={[["Rows in that window", `${gap.rows_b}`], ["Report says", gap.result.note]]}
-        why="This happened in the saved run on the Ask tab. The planner's window wins over the computed one, even when it is empty. One cause: the planner is only given the output schema, and its instruction text in the repo is a copy of the report prompt, so nothing tells it what dates the data covers."
-        fix="Give the planner its own instructions and the data's date range, and fall back to the computed previous window when an override has no rows."
+        why="This happened in the saved run on the Ask tab, which was recorded before the fix. The cause was that the planner's instruction text in the repo was a copy of the report prompt, so nothing told it what dates the data covers. It now has its own instructions that state the date range, and a test checks them. I could not re-run the live planner here, so there is no new recording."
+        fix="If a window does come back empty, the code skips the comparison instead of falling back to the computed one."
       />
       <Guard
-        gap title="the comparison isn't like for like"
-        from={[["Window", "February, weekends only"], ["Comparison", "the 28 days before, all days"]]}
-        to={[["Mean usage", `${nf(un.a, 2)} vs ${nf(un.b_all, 2)} kWh`], ["Change reported", `${sgn(un.pct_all)}%`]]}
-        why={`The filters apply to the window but not to the comparison. Comparing weekends with weekends gives ${nf(un.b_like, 2)} kWh for the comparison window and a change of ${sgn(un.pct_like)}%. Same data, a very different story.`}
-        fix="Apply the same load type, week status and day-of-week filters to the comparison window."
+        fixed="Fixed" title="the comparison wasn't like for like"
+        from={[["Window", "February, weekends only"], ["Comparison", "the 28 days before, weekends only"]]}
+        to={[["Mean usage", `${nf(un.a, 2)} vs ${nf(un.b_like, 2)} kWh`], ["Change reported", `${sgn(un.pct_like)}%`]]}
+        why={`The filters used to apply to the window but not to the comparison, so weekends were compared with every day: ${nf(un.b_all, 2)} kWh and a change of ${sgn(un.pct_all)}%. The comparison window now gets the same load type, week status and day-of-week filters. A test checks the row counts.`}
       />
 
       <div className="panel">
@@ -510,7 +509,7 @@ type Part = { id: string; name: string; sub: string; what: string; why: string; 
 const PARTS: Part[] = [
   { id: "ui", name: "Interface", sub: "ui.py · 375 lines · Gradio", what: "A web form. Upload a CSV or use the default file, type a question, set optional filters, a comparison mode and how many anomalies to list.", why: "Streaming progress means the person sees each stage as it happens, not a spinner.", facts: ["Shows the report, a top-anomalies table and a correlations table", "Shows run metadata, and offers report.md, findings.json and anomalies.csv to download", "Filters set in the form win over what the planner chose"] },
   { id: "orch", name: "Orchestrator", sub: "orchestrator.py · 582 lines", what: "Runs the whole pipeline as a generator that emits events: status, meta, plan, findings, report, error.", why: "One generator feeds both the command line and the web form, and the form can stream it.", facts: ["Loads the data, calls the planner, slices rows, computes, calls the report agent", "Stops with an error if no rows match", "Attaches a trace id so the run can be opened in the OpenAI trace viewer"] },
-  { id: "plan", name: "Planner agent", sub: "planner_agent.py · schemas.py · gpt-4o-mini", what: "Turns the question into an AnalysisPlan: intent, filters, comparison, how many anomalies, which sections to explain.", why: "Returning a typed object, not prose, is what keeps the model away from the data.", facts: ["Output type is a pydantic model, so a made-up value fails validation", "Never sees raw rows", "Gap: its instruction text is a copy of the report prompt (see Guardrails)"] },
+  { id: "plan", name: "Planner agent", sub: "planner_agent.py · schemas.py · gpt-4o-mini", what: "Turns the question into an AnalysisPlan: intent, filters, comparison, how many anomalies, which sections to explain.", why: "Returning a typed object, not prose, is what keeps the model away from the data.", facts: ["Output type is a pydantic model, so a made-up value fails validation", "Never sees raw rows", "Its instructions used to be a copy of the report prompt; now its own, with the data's date range"] },
   { id: "guard", name: "Plan guardrails", sub: "inside orchestrator.py", what: "Plain Python between the plan and the data: clamps the plan size, forces the baseline, drops filters the question didn't ask for, normalises dates.", why: "Don't trust model output blindly. Check it in code.", facts: ["Top anomalies held between 10 and 20", "Baseline always local and global", "If the report lacks the spike section, appends one"] },
   { id: "metrics", name: "Metrics engine", sub: "metrics.py · data_tools.py · 307 lines · pandas, numpy", what: "Every number in a report comes from here: robust z-scores, percentile baselines, group means, correlations, window comparison, and driver values at each spike.", why: "Statistics belong in plain, checkable code, not in a language model's head.", facts: ["Score is 0.6745 × (value − median) ÷ MAD", "Rarity is the reading's rank among all readings in the year", "For each spike, finds the nearest row and lists drivers above their window p95"] },
   { id: "report", name: "Report agent", sub: "report_agent.py · gpt-4o-mini", what: "Gets the question, the plan and the computed evidence, and writes an executive summary, a markdown report and follow-up questions.", why: "The model does what it is good at: explaining. Its instructions say to stay grounded and not invent numbers.", facts: ["Output type holds the summary, the report and follow-ups", "Told to phrase correlations as associations", "Nothing checks its numbers against the evidence yet (see next steps)"] },
@@ -561,16 +560,16 @@ function Build() {
             <li><b>Robust statistics.</b> Median and MAD scores, percentiles, and rarity against the full year.</li>
             <li><b>Defensive design.</b> Plan clamping, schema checks, a guaranteed report section.</li>
             <li><b>Traceability.</b> Streaming events, a trace id, and JSON and CSV artifacts per run.</li>
+            <li><b>Tests.</b> 40 offline tests, including the full pipeline with the model stubbed, run in CI on Python 3.10 to 3.12.</li>
           </ul>
         </div>
         <div className="panel">
           <h3 className="sp-t">What I'd add next</h3>
           <ul className="sp-ul">
-            <li><b>Tests.</b> The repo has none yet. The metrics engine is where I'd start.</li>
+            <li><b>Fallback for empty windows.</b> If the planner picks a window with no data, use the computed one instead of skipping the comparison.</li>
             <li><b>A number check.</b> Confirm every figure in a report appears in the computed evidence.</li>
-            <li><b>Like-for-like comparisons</b> and <b>per-load-type scores</b>, from this page's findings.</li>
-            <li><b>Planner instructions</b> that include the data's date range.</li>
-          </ul>
+            <li><b>Per-load-type scores</b>, so a spike is judged against its own load band.</li>
+            </ul>
           <p className="note" style={{ margin: 0 }}>These are plans, not shipped work.</p>
         </div>
       </div>
@@ -590,11 +589,11 @@ const TABS: { id: Tab; label: string }[] = [
 function App() {
   const [tab, setTab] = useState<Tab>("ask");
   return (
-    <div className="wrap tpl">
-      <header className="rs-top">
+    <div className="wrap tpl" role="main">
+      <div className="rs-top">
         <a href={base} className="lnk">← Back to site</a>
         <a className="lnk" href={REPO} target="_blank" rel="noreferrer">GitHub ↗</a>
-      </header>
+      </div>
 
       <div className="tpl-head">
         <div className="eyebrow mono">Personal project · agentic analytics · a year of steel-plant data</div>
@@ -606,7 +605,7 @@ function App() {
 
       <div className="seg sp-tabs" role="tablist" aria-label="Sections">
         {TABS.map((t) => (
-          <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} aria-pressed={tab === t.id} onClick={() => setTab(t.id)}>{t.label}</button>
+          <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}>{t.label}</button>
         ))}
       </div>
 
@@ -623,7 +622,7 @@ function App() {
           <li><b>The numbers are real.</b> I ran the project's own metrics and guardrail code on the public dataset and saved the results. They reproduce the figures in the README screenshots exactly.</li>
           <li><b>No model runs on this page.</b> The planner and the report writer are not replayed. The plans here were written by hand and checked against the project's schema. The one written report you can see is a real screenshot from the README.</li>
           <li><b>This is not a live demo.</b> It can't take your own question. To do that, run the app with your own OpenAI key.</li>
-          <li><b>The gaps are real too.</b> I found them by recomputing, and I list them rather than hide them. They are open in the repo, not fixed.</li>
+          <li><b>The gaps were real.</b> I found them by recomputing and listed them. Two are fixed in the repo, with tests, and one is partly fixed. The saved runs on the Ask tab were recorded before the planner fix.</li>
           <li><b>One plant, one year.</b> Nothing here says how the method behaves on other data.</li>
         </ul>
         <p className="note" style={{ marginTop: 16 }}>

@@ -45,7 +45,7 @@ function Workflow() {
   return (
     <>
       <div className="panel">
-        <h3 className="mini" style={{ margin: 0 }}>The problem</h3>
+        <h2 className="mini" style={{ margin: 0 }}>The problem</h2>
         <p className="lead" style={{ margin: 0 }}>
           Every working day, one analyst rebuilt a management dashboard workbook by hand. It was fed by about ten reports from the ERP system. For each one they opened a saved variant, typed date ranges, copied values across, and dragged or removed formulas. Weekends and shift ends had special rules, so the job was slow, easy to get wrong, and depended on one person.
         </p>
@@ -492,11 +492,11 @@ function Skills() {
 function App() {
   const [tab, setTab] = useState<Tab>("workflow");
   return (
-    <div className="wrap tpl">
-      <header className="rs-top">
+    <div className="wrap tpl" role="main">
+      <div className="rs-top">
         <a href={base} className="lnk">← Back to site</a>
         <span className="mono">Interactive walkthrough</span>
-      </header>
+      </div>
 
       <div className="tpl-head">
         <div className="eyebrow mono">Work project · industrial data automation · code not public</div>
@@ -508,7 +508,7 @@ function App() {
 
       <div className="seg sp-tabs" role="tablist" aria-label="Sections">
         {TABS.map((t) => (
-          <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} aria-pressed={tab === t.id} onClick={() => setTab(t.id)}>{t.label}</button>
+          <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}>{t.label}</button>
         ))}
       </div>
 

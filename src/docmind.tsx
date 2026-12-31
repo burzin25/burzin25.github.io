@@ -289,7 +289,7 @@ function Bench({ d }: { d: Demo }) {
         })}
       </div>
       <h3 className="mini">Hit-rate by question type</h3>
-      <div className="dm-tbl" role="table" aria-label="Hit-rate by question type">
+      <div className="dm-tbl" role="table" tabIndex={0} aria-label="Hit-rate by question type">
         <div className="r h" role="row"><span role="columnheader">Type</span>{SETUP_ORDER.map((s) => <span key={s} role="columnheader">{SETUP_LABEL[s]}</span>)}</div>
         {types.map((t) => (
           <div className="r" role="row" key={t}>
@@ -322,17 +322,17 @@ function App() {
   const list = useMemo(() => (d ? d.questions.filter((q) => type === "all" || q.type === type) : []), [d, type]);
   const q = d?.questions.find((x) => x.id === qid) ?? null;
 
-  if (err) return <div className="wrap tpl"><p className="note">The demo data could not be loaded. <a className="lnk" href={base}>Back to site</a></p></div>;
-  if (!d || !q) return <div className="wrap tpl"><p className="note">Loading…</p></div>;
+  if (err) return <div className="wrap tpl" role="main"><p className="note">The demo data could not be loaded. <a className="lnk" href={base}>Back to site</a></p></div>;
+  if (!d || !q) return <div className="wrap tpl" role="main"><p className="note">Loading…</p></div>;
   const m = d.meta;
   const missAll = d.questions.filter((x) => Object.values(x.gold_rank).every((r) => r == null)).length;
 
   return (
-    <div className="wrap tpl">
-      <header className="rs-top">
+    <div className="wrap tpl" role="main">
+      <div className="rs-top">
         <a href={base} className="lnk">← Back to site</a>
         <span className="mono">Interactive demo</span>
-      </header>
+      </div>
 
       <div className="tpl-head">
         <div className="eyebrow mono">Personal project · hybrid RAG · {m.docs.length} arXiv papers</div>
