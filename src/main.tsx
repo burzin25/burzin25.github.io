@@ -5,7 +5,6 @@ import "@fontsource-variable/geist-mono";
 import "./styles.css";
 import Impact from "./components/Impact";
 import { tabs, works, steps, jobs, learn, skills, links, type Category } from "./data/content";
-import Thumb from "./components/Thumb";
 import { plates } from "./data/tpl";
 import HeatCanvas from "./components/HeatCanvas";
 
@@ -69,101 +68,18 @@ function NutPreview() {
   );
 }
 
-// Real ranks for one question of the DocMind test set (q03 in public/docmind/demo.json): where the passage with the answer ended up at each stage.
-const DM_STEPS: { label: string; rank: number | null }[] = [
-  { label: "Keywords", rank: 4 },
-  { label: "Meaning", rank: null },
-  { label: "Merged", rank: 14 },
-  { label: "Re-read", rank: 2 },
-];
-function DocMindPreview() {
+// Real screenshots of each demo page's own results, taken from the demos themselves.
+const SHOTS: Record<string, { src: string; alt: string }> = {
+  docmind: { src: "previews/docmind.jpg", alt: "DocMind results: hit rate on 30 test questions for keywords, meaning, merged and re-read retrieval, with the full breakdown by question type" },
+  ops: { src: "previews/ops.jpg", alt: "Ops Investigator evidence step: the five biggest energy spikes computed by Python, and which readings move with usage" },
+  sap: { src: "previews/sap.jpg", alt: "SAP automation, after: the steps the app now runs for the operator, each marked automated" },
+};
+function ShotPreview({ id }: { id: string }) {
+  const s = SHOTS[id];
   return (
-    <div className="thumb photo dmprev">
+    <div className="thumb photo shot">
       <span className="badge mono">Interactive demo</span>
-      <div className="dmp">
-        <p className="dmp-q">By how much does DPR beat Lucene-BM25 in top-20 passage retrieval accuracy?</p>
-        <div className="dmp-steps" role="group" aria-label="Rank of the answer passage at each stage: keywords 4, meaning not found, merged 14, re-read 2">
-          {DM_STEPS.map((x) => (
-            <span key={x.label} className={"dmp-s " + (x.rank == null ? "miss" : x.rank <= 5 ? "ok" : "low")} aria-hidden="true">
-              <small className="mono">{x.label}</small>
-              <b className="mono">{x.rank == null ? "n/a" : "#" + x.rank}</b>
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// Real numbers from run r1 of public/loop/traces.json: what each model call did, and how many prompt tokens it was sent.
-const LP_ROWS: { n: number; label: string; tok: number }[] = [
-  { n: 1, label: "record_fact ×3", tok: 112 },
-  { n: 2, label: "get_research_summary", tok: 305 },
-  { n: 3, label: "final answer", tok: 430 },
-];
-function LoopPreview() {
-  return (
-    <div className="thumb photo dmprev">
-      <span className="badge mono">Interactive demo</span>
-      <div className="dmp">
-        <p className="dmp-q">Research: the impact of coffee on cognitive productivity</p>
-        <div className="lpv" role="group" aria-label="Model calls 1 to 3: record facts, read the summary, write the answer. Prompt tokens grow from 112 to 430.">
-          {LP_ROWS.map((r) => (
-            <div key={r.n} className="lpv-r" aria-hidden="true">
-              <small className="mono">{r.n}</small>
-              <span className="mono">{r.label}</span>
-              <i style={{ width: `${(r.tok / 430) * 100}%` }} />
-              <small className="mono">{r.tok}</small>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// Real numbers from the November 2018 run on the ops page (public steel-plant data, project's own metrics code).
-const OP_TILES: { label: string; value: string }[] = [
-  { label: "Readings", value: "2,880" },
-  { label: "Mean kWh", value: "29.9" },
-  { label: "Top spike", value: "157.2" },
-];
-function OpsPreview() {
-  return (
-    <div className="thumb photo dmprev">
-      <span className="badge mono">Interactive demo</span>
-      <div className="dmp">
-        <p className="dmp-q">Investigate November 2018 and compare it with October</p>
-        <div className="dmp-steps three" role="group" aria-label="Computed by Python for November 2018: 2,880 readings, mean 29.9 kWh, top spike 157.2 kWh">
-          {OP_TILES.map((x) => (
-            <span key={x.label} className="dmp-s ok" aria-hidden="true">
-              <small className="mono">{x.label}</small>
-              <b className="mono">{x.value}</b>
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-const SP_STAGES = ["Pre-checks", "ERP session", "Plan dates", "Read", "Clean", "Merge"];
-function SapPreview() {
-  return (
-    <div className="thumb photo dmprev">
-      <span className="badge mono">Interactive demo</span>
-      <div className="dmp">
-        <p className="dmp-q">From a daily copy-and-paste job to a guided run</p>
-        <div className="spv" role="group" aria-label="Six stages of a run: pre-checks, ERP session, plan dates, read, clean, merge">
-          {SP_STAGES.map((x, i) => (
-            <span key={x} aria-hidden="true">
-              <small className="mono">{String(i + 1).padStart(2, "0")}</small>
-              <b>{x}</b>
-            </span>
-          ))}
-        </div>
-        <p className="spv-n mono">Simulated run on invented data</p>
-      </div>
+      <img src={`${base}${s.src}`} alt={s.alt} width={960} height={600} loading="lazy" />
     </div>
   );
 }
@@ -187,13 +103,7 @@ function Work() {
         {shown.map((w) => {
           const inner = (
             <>
-              {w.preview === "plate" ? <PlatePreview /> : w.preview === "nut" ? <NutPreview /> : w.preview === "docmind" ? <DocMindPreview /> : w.preview === "loop" ? <LoopPreview /> : w.preview === "sap" ? <SapPreview /> : w.preview === "ops" ? <OpsPreview /> : <Thumb kind={w.thumb} />}
-              {w.stat && (
-                <div className="stat-band">
-                  <b className="mono">{w.stat.n}</b>
-                  <span>{w.stat.t}</span>
-                </div>
-              )}
+              {w.preview === "plate" ? <PlatePreview /> : w.preview === "nut" ? <NutPreview /> : w.preview && w.preview in SHOTS ? <ShotPreview id={w.preview} /> : null}
               <div className="card-body">
                 <div className="meta mono">{w.meta}</div>
                 <h3>{w.title}</h3>
