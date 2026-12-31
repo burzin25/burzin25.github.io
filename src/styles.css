@@ -735,3 +735,6 @@ button.sp-stage:hover { border-color: var(--ink); }
 .contact .roles { margin-top: 18px; }
 .contact .roles .mono { color: inherit; opacity: .7; }
 @media (max-width: 640px) { .roles a { min-height: 44px; display: inline-flex; align-items: center; } }
+
+.btn.alt { background: transparent; color: inherit; border: 1.5px solid currentColor; padding: 13.5px 26.5px; }
+.btn.alt:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }

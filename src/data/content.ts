@@ -89,4 +89,5 @@ export const links = {
   email: "burzin@live.com",
   linkedin: "https://linkedin.com/in/burzinwadia",
   github: "https://github.com/burzin25",
+  booking: "https://calendly.com/burzinwadia25/30min",
 };

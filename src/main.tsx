@@ -321,6 +321,7 @@ function App() {
           <h2>Building AI or data systems for industry? Let's talk.</h2>
           <div className="row">
             <a href={`mailto:${links.email}`} className="btn">{links.email}</a>
+            <a href={links.booking} className="btn alt" target="_blank" rel="noopener noreferrer">Book a 30-minute call</a>
             <a href={links.linkedin} className="lnk" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href={links.github} className="lnk" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href={`${base}resume/`} className="lnk">Résumé</a>
