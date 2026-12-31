@@ -238,13 +238,39 @@ function App() {
       <Header />
       <main>
         <section id="top" className="wrap hero">
-          <div className="eyebrow mono">Data scientist · AI engineer · Mechanical engineer</div>
-          <h1>I build the whole system: hardware, model, software and dashboard.</h1>
-          <p>Mechanical engineer turned ML engineer. At Wieland I built a machine vision inspection station, the SAP automation behind daily plant reporting, and the Power BI layer that leadership reads.</p>
-          <div className="cta">
-            <a href="#work" className="btn">See selected work</a>
-            <a href="#contact" className="lnk">Get in touch →</a>
+          <div className="hero-copy">
+            <div className="who">
+              <img className="avatar" src={`${base}burzin.jpg`} width={72} height={72} alt="Burzin Wadia" />
+              <div className="who-text">
+                <div className="who-name">Burzin Wadia</div>
+                <div className="who-role mono">Data scientist · AI engineer · Mechanical engineer</div>
+              </div>
+            </div>
+            <div className="avail"><i aria-hidden="true" />Open to Data Scientist and AI Engineer roles</div>
+            <h1>I build the whole system: hardware, model, software and dashboard.</h1>
+            <p>Mechanical engineer turned ML engineer. At Wieland I built a machine vision inspection station, the SAP automation behind daily plant reporting, and the Power BI layer that leadership reads.</p>
+            <div className="cta">
+              <a href="#work" className="btn">See selected work</a>
+              <a href={links.booking} className="btn alt" target="_blank" rel="noopener noreferrer">Book a 30-minute call</a>
+            </div>
           </div>
+          <aside className="proof" aria-label="Results from the work">
+            <div className="proof-head"><span>Results from the work</span><span className="mono">Measured, not estimated</span></div>
+            <a className="proof-main" href={`${base}anomaly/`}>
+              <span className="k mono">Defect detection · personal project</span>
+              <b>91 of 93</b>
+              <span className="t">defective metal nuts caught, with 0 of 22 good parts flagged</span>
+            </a>
+            <a className="proof-bars" href={`${base}docmind/`}>
+              <span className="k mono">DocMind · right passage in the top 5</span>
+              <span className="pb"><em>Before</em><span className="track"><i style={{ width: "47%" }} /></span><b className="mono">47%</b></span>
+              <span className="pb after"><em>After re-read</em><span className="track"><i style={{ width: "70%" }} /></span><b className="mono">70%</b></span>
+            </a>
+            <div className="proof-row">
+              <b>0.997</b>
+              <span>image AUROC on the MVTec metal-nut benchmark</span>
+            </div>
+          </aside>
         </section>
 
         <section className="results" aria-label="Results">
