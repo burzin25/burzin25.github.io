@@ -4,6 +4,7 @@ import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
 import "./styles.css";
 import Impact from "./components/Impact";
+import Apps from "./components/Apps";
 import { tabs, works, steps, jobs, learn, skills, links, type Category } from "./data/content";
 import { plates } from "./data/tpl";
 import HeatCanvas from "./components/HeatCanvas";
@@ -157,6 +158,7 @@ function Work() {
         ))}
       </div>
       {open && <QuickView w={open} onClose={() => setOpen(null)} />}
+      <Apps />
       <p className="more">
         <a href={links.github} className="lnk" target="_blank" rel="noopener noreferrer">More projects on GitHub →</a>
       </p>
