@@ -35,6 +35,14 @@ function Header() {
   );
 }
 
+const HOW_ICONS = [
+  <svg key="a" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.3" /></svg>,
+  <svg key="b" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.8" /><circle cx="12" cy="12" r="1.2" /></svg>,
+  <svg key="c" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3 5 6v5.5c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6l-7-3Z" /><path d="m9 12 2.2 2.2L15.5 10" /></svg>,
+  <svg key="d" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="4" width="17" height="12" rx="2" /><path d="M9 20h6M12 16v4" /><path d="M7.5 12.5 10 10l2 1.6 3-3.2" /></svg>,
+  <svg key="e" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M6 21V4" /><path d="M6 4.5h11l-2.2 3.6L17 11.7H6" /></svg>,
+];
+
 const TONE: Record<string, string> = { g: "ok", m: "warn", d: "bad", u: "idle" };
 
 // Real test plate with the model's tile labels drawn on top, used as this project's thumbnail.
@@ -193,15 +201,21 @@ function App() {
         <section id="how" className="wrap section" aria-labelledby="how-h">
           <h2 id="how-h">How I work</h2>
           <p className="lede" style={{ marginBottom: 48 }}>The loop I run when a team brings me a problem.</p>
-          <div className="steps">
-            {steps.map((s) => (
-              <div key={s.n} className="step">
-                <div className="n mono">{s.n}</div>
-                <h3>{s.t}</h3>
-                <p>{s.d}</p>
-              </div>
+          <ol className="hw">
+            {steps.map((s, i) => (
+              <li key={s.n} className={"hw-step" + (i === steps.length - 1 ? " last" : "")}>
+                <div className="hw-top">
+                  <span className="hw-ico" aria-hidden="true">{HOW_ICONS[i]}</span>
+                </div>
+                <div className="hw-card">
+                  <span className="n mono">{s.n}</span>
+                  <h3>{s.t}</h3>
+                  <p>{s.d}</p>
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
+          <div className="hw-loop" aria-hidden="true"><span>Next problem, back to 01</span></div>
         </section>
 
         <section id="experience" className="wrap section" aria-labelledby="exp-h">
