@@ -12,9 +12,28 @@ import HeatCanvas from "./components/HeatCanvas";
 const base = import.meta.env.BASE_URL;
 const ROLE_MAILS = ["Data Scientist", "AI Engineer", "Forward Deployed Engineer"];
 
+const NAV_IDS = ["work", "how", "experience", "skills", "contact"];
+
 function Header() {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
   const close = () => setOpen(false);
+  // Marks the nav link for the section in view, so people always know where they are.
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const els = NAV_IDS.map((id) => document.getElementById(id)).filter((e): e is HTMLElement => !!e);
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+      },
+      { rootMargin: "-35% 0px -60% 0px" },
+    );
+    els.forEach((e) => io.observe(e));
+    const onTop = () => { if (window.scrollY < 200) setActive(""); };
+    window.addEventListener("scroll", onTop, { passive: true });
+    return () => { io.disconnect(); window.removeEventListener("scroll", onTop); };
+  }, []);
+  const cur = (id: string) => (active === id ? ({ "aria-current": "location" } as const) : {});
   return (
     <header className="wrap top">
       <a href="#top" className="brand">Burzin Wadia</a>
@@ -24,11 +43,11 @@ function Header() {
         </svg>
       </button>
       <nav id="site-nav" className={"nav" + (open ? " open" : "")} aria-label="Main">
-        <a href="#work" onClick={close}>Work</a>
-        <a href="#how" onClick={close}>How I work</a>
-        <a href="#experience" onClick={close}>Experience</a>
-        <a href="#skills" onClick={close}>Skills</a>
-        <a href="#contact" onClick={close}>Contact</a>
+        <a href="#work" onClick={close} {...cur("work")}>Work</a>
+        <a href="#how" onClick={close} {...cur("how")}>How I work</a>
+        <a href="#experience" onClick={close} {...cur("experience")}>Experience</a>
+        <a href="#skills" onClick={close} {...cur("skills")}>Skills</a>
+        <a href="#contact" onClick={close} {...cur("contact")}>Contact</a>
         <a href={`${base}resume/`} className="pill">Résumé</a>
       </nav>
     </header>
@@ -184,7 +203,7 @@ function App() {
         <section id="top" className="hero-band" aria-label="Introduction">
           <div className="wrap hero">
             <img className="avatar" src={`${base}burzin.jpg`} width={88} height={88} alt="Burzin Wadia" />
-            <div className="avail"><i aria-hidden="true" />Open to Data Scientist and AI Engineer roles</div>
+            <div className="avail"><i aria-hidden="true" />Open to Data Scientist, AI Engineer and Forward Deployed Engineer roles</div>
             <h1>I build the whole system: hardware, model, software and dashboard.</h1>
             <p>Mechanical engineer turned ML engineer. I build AI and data systems for industry, from the shop floor to the dashboard.</p>
             <div className="cta">

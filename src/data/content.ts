@@ -45,13 +45,6 @@ export const works: Work[] = [
         { thumb: 'Churn', hasRepo: true, href: 'https://github.com/burzin25/Predicting-Customer-Churn-in-Subscription-Services', cats: ['data'], meta: 'Project · 2024', title: 'Subscriber churn prediction', blurb: 'Predicts which subscribers are likely to cancel, so they can be contacted first.', stat: { n: '~90%', t: 'of cancelling users caught, with few false alarms' }, outcome: 'Precision and recall both near 90% on held-out users', tags: ['Keras', 'scikit-learn', 'KKBox data'], name: 'Subscriber churn prediction', highlights: ['Precision and recall both near 90% on held-out users', 'Trained on KKBox subscription data', 'Built with Keras and scikit-learn'] }
       ];
 
-export const results = [
-        { n: '95%+', t: 'faster good or bad verdict on copper tubes' },
-        { n: '88%', t: 'less time for the daily SAP data update' },
-        { n: '30+', t: 'people use my Power BI reports every week' },
-        { n: '33%', t: 'shorter production cycle from 3 deployed models' }
-      ];
-
 export const steps = [
         { n: '01', t: 'Go to the source', d: 'Work beside the operators who live with the problem.' },
         { n: '02', t: 'Define the metric', d: 'Agree on what is counted and who owns the number.' },

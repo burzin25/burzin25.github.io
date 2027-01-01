@@ -43,6 +43,7 @@ function Visual({ v }: { v: ImpactVisual }) {
 
 export default function Impact() {
   const [domain, setDomain] = useState<ImpactDomain | "All">("All");
+  const [all, setAll] = useState(false);
   const shown = impact.filter((t) => domain === "All" || t.domain === domain);
   return (
     <section id="impact" className="wrap im-section" aria-labelledby="impact-h">
@@ -55,7 +56,7 @@ export default function Impact() {
           ))}
         </div>
         <p className="vh" role="status">Showing {shown.length} {shown.length === 1 ? "result" : "results"}{domain === "All" ? "" : ` for ${domain}`}</p>
-        <div className="im-grid">
+        <div className={"im-grid" + (all ? "" : " collapsed")} id="im-grid">
           {shown.map((t) => (
             <article className="im-tile" key={t.domain + t.kpi}>
               <header><span className="d">{t.domain}</span><span className="s mono">{t.source}</span></header>
@@ -66,6 +67,11 @@ export default function Impact() {
             </article>
           ))}
         </div>
+        {shown.length > 4 ? (
+          <button type="button" className="im-all" aria-expanded={all} aria-controls="im-grid" onClick={() => setAll(!all)}>
+            {all ? "Show fewer" : `Show all ${shown.length}`}
+          </button>
+        ) : null}
       </div>
     </section>
   );
