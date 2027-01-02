@@ -88,23 +88,113 @@ export const links = {
   booking: "https://calendly.com/burzinwadia25/30min",
 };
 
-export type ImpactVisual =
-  | { kind: 'bars'; axis: string; rows: { label: string; v: number; text: string }[] }
-  | { kind: 'donut'; value: number; total: number; caption: string }
-  | { kind: 'dots'; n: number; caption: string };
+export type ImpactChart =
+  | { kind: 'bars'; axis: string; delta?: string; rows: { label: string; v: number; text: string }[] }
+  | { kind: 'hits'; groups: { label: string; total: number; on: number; caption: string }[]; legend: string }
+  | { kind: 'dots'; n: number; caption: string; chips?: string[] };
 
 export const impactDomains = ['Computer Vision', 'Industrial Automation', 'Data Engineering', 'Analytics', 'Machine Learning', 'GenAI'] as const;
 export type ImpactDomain = (typeof impactDomains)[number];
 
-export const impact: { domain: ImpactDomain; source: string; kpi: string; caption: string; visual: ImpactVisual; demo?: string }[] = [
-  { domain: 'Industrial Automation', source: 'Wieland', kpi: '95%+', caption: 'faster good or bad verdict on copper tubes, with an offline machine vision station', visual: { kind: 'bars', axis: 'Time to a verdict, before = 100', rows: [{ label: 'Before', v: 100, text: '100' }, { label: 'After', v: 5, text: 'under 5' }] } },
-  { domain: 'Computer Vision', source: 'Personal project', kpi: '91 of 93', caption: 'defective metal nuts caught, with 0 of 22 good parts flagged', visual: { kind: 'donut', value: 91, total: 93, caption: 'caught' }, demo: 'anomaly/' },
-  { domain: 'Data Engineering', source: 'Wieland', kpi: '88%', caption: 'less time for the daily SAP data update, now run by operators', visual: { kind: 'bars', axis: 'Time per update, before = 100', rows: [{ label: 'Before', v: 100, text: '100' }, { label: 'After', v: 12, text: '12' }] } },
-  { domain: 'Data Engineering', source: 'Balaji Telefilms', kpi: '80%', caption: 'faster reporting after building an AWS data pipeline', visual: { kind: 'bars', axis: 'Reporting time, before = 100', rows: [{ label: 'Before', v: 100, text: '100' }, { label: 'After', v: 20, text: '20' }] } },
-  { domain: 'Analytics', source: 'Wieland', kpi: '30+', caption: 'people read my Power BI reports every week, across 8 departments', visual: { kind: 'dots', n: 30, caption: 'One dot is one weekly reader' } },
-  { domain: 'Analytics', source: 'UIUC internship', kpi: '70%', caption: 'less time to decide, with KPI dashboards in Power BI', visual: { kind: 'bars', axis: 'Time to decide, before = 100', rows: [{ label: 'Before', v: 100, text: '100' }, { label: 'After', v: 30, text: '30' }] } },
-  { domain: 'Machine Learning', source: 'Scott Poonawala', kpi: '33%', caption: 'shorter production cycle from 3 deployed predictive models', visual: { kind: 'bars', axis: 'Cycle time, before = 100', rows: [{ label: 'Before', v: 100, text: '100' }, { label: 'After', v: 67, text: '67' }] } },
-  { domain: 'GenAI', source: 'Personal project', kpi: '70%', caption: 'right passage in the top 5, up from 47% after adding a re-read step', visual: { kind: 'bars', axis: 'Hit rate on a 30-question test', rows: [{ label: 'Before', v: 47, text: '47%' }, { label: 'After', v: 70, text: '70%' }] }, demo: 'docmind/' }
+export type ImpactItem = {
+  domain: ImpactDomain;
+  /** short source shown on the card */
+  source: string;
+  /** the big number on the card */
+  kpi: string;
+  /** one short line on the card */
+  line: string;
+  /** one plain sentence at the top of the pop-up */
+  plain: string;
+  chart: ImpactChart;
+  problem: string;
+  did: string[];
+  tools?: string[];
+  /** where and when, shown in the pop-up footer */
+  period: string;
+  note?: string;
+  link?: { href: string; label: string };
+};
+
+export const impact: ImpactItem[] = [
+  {
+    domain: 'Industrial Automation', source: 'Wieland', kpi: '95%+', line: 'faster verdict on copper tubes',
+    plain: 'Each copper tube now gets a good or bad verdict over 95% faster than the old test.',
+    chart: { kind: 'bars', axis: 'Time to a verdict, old test = 100', delta: '95%+ faster', rows: [{ label: 'Old test', v: 100, text: '100' }, { label: 'Vision station', v: 5, text: 'under 5' }] },
+    problem: 'The old test was slow to give a verdict on each tube.',
+    did: ['Led the design of an offline machine vision station: telecentric optics, custom fixtures and Roboflow.', 'Now in validation, with recommendations to other plants.'],
+    tools: ['Machine vision', 'Roboflow', 'Optics design'],
+    period: 'Wieland · 2024 to now · in validation',
+    note: 'Employer work, so results are shown as percentages only.'
+  },
+  {
+    domain: 'Computer Vision', source: 'Personal project', kpi: '91 of 93', line: 'defective nuts caught, 0 false alarms',
+    plain: 'Of 93 defective metal nuts, the model caught 91. Of 22 good nuts, it flagged none.',
+    chart: { kind: 'hits', legend: 'Each dot is one nut.', groups: [{ label: 'Defective nuts, caught', total: 93, on: 91, caption: '91 of 93 caught' }, { label: 'Good nuts, wrongly flagged', total: 22, on: 0, caption: '0 of 22 flagged' }] },
+    problem: 'Bad parts are rare, so the model is shown only good ones.',
+    did: ['Trained on good parts only, so it learns what normal looks like.', 'Flags anything that differs and shows where on the part.', 'Image AUROC 0.997 and pixel AUROC 0.969, where 1.0 is perfect.'],
+    tools: ['PyTorch', 'PatchCore', 'Streamlit'],
+    period: 'Personal project · 2026',
+    note: 'Data: MVTec AD, CC BY-NC-SA 4.0.',
+    link: { href: 'anomaly/', label: 'See the walkthrough' }
+  },
+  {
+    domain: 'Data Engineering', source: 'Wieland', kpi: '88%', line: 'less time on the daily SAP update',
+    plain: 'The daily SAP data update now takes about an eighth of the time, and operators run it themselves.',
+    chart: { kind: 'bars', axis: 'Time per update, before = 100', delta: '88% less', rows: [{ label: 'Before', v: 100, text: '100' }, { label: 'After', v: 12, text: '12' }] },
+    problem: 'The daily production dashboard depended on data copied by hand out of SAP.',
+    did: ['Built a Python app that updates the dashboard data through SAP GUI Scripting.', 'Packaged it with PyInstaller so operators run it themselves.', 'Added a DNS check that cut time lost to recurring tool failures by about 98%.'],
+    tools: ['Python', 'SAP GUI Scripting', 'pandas', 'pytest'],
+    period: 'Wieland · 2024 to now',
+    note: 'Employer work, so results are shown as percentages only.',
+    link: { href: 'sap/', label: 'Try the simulated run' }
+  },
+  {
+    domain: 'Data Engineering', source: 'Balaji Telefilms', kpi: '80%', line: 'faster reporting with an AWS pipeline',
+    plain: 'After the new data pipeline, reporting took 80% less time.',
+    chart: { kind: 'bars', axis: 'Reporting time, before = 100', delta: '80% less', rows: [{ label: 'Before', v: 100, text: '100' }, { label: 'After', v: 20, text: '20' }] },
+    problem: 'Reporting took too long to produce.',
+    did: ['Designed an AWS data pipeline with Kinesis, Glue and S3.'],
+    tools: ['AWS Kinesis', 'AWS Glue', 'Amazon S3'],
+    period: 'Balaji Telefilms · Mar to Jul 2022'
+  },
+  {
+    domain: 'Analytics', source: 'Wieland', kpi: '30+', line: 'weekly readers of my Power BI reports',
+    plain: 'More than 30 people open my Power BI reports every week, across 8 departments.',
+    chart: { kind: 'dots', n: 30, caption: 'One dot is one weekly reader. The real count is 30 or more.', chips: ['8 departments', '15 reports'] },
+    problem: 'Eight departments needed the plant KPIs in reports they could read on their own.',
+    did: ['Owned the plant KPI reporting.', 'Built 15 Power BI reports on Azure Databricks data, with DAX and semantic models.'],
+    tools: ['Power BI', 'Azure Databricks', 'DAX'],
+    period: 'Wieland · 2024 to now',
+    note: 'Employer work, so details are private.'
+  },
+  {
+    domain: 'Analytics', source: 'UIUC internship', kpi: '70%', line: 'less time to decide, with KPI dashboards',
+    plain: 'Cross-department decisions took 70% less time once the dashboards were in place.',
+    chart: { kind: 'bars', axis: 'Time to decide, before = 100', delta: '70% less', rows: [{ label: 'Before', v: 100, text: '100' }, { label: 'After', v: 30, text: '30' }] },
+    problem: 'Decisions that involved several departments were slow.',
+    did: ['Built KPI-driven Power BI dashboards that the departments could decide from.'],
+    tools: ['Power BI'],
+    period: 'University of Illinois Facilities and Services · Jun 2023 to May 2024'
+  },
+  {
+    domain: 'Machine Learning', source: 'Scott Poonawala', kpi: '33%', line: 'shorter production cycle',
+    plain: 'Production cycle time fell by about a third.',
+    chart: { kind: 'bars', axis: 'Cycle time, before = 100', delta: '33% shorter', rows: [{ label: 'Before', v: 100, text: '100' }, { label: 'After', v: 67, text: '67' }] },
+    problem: 'Production cycles took longer than they needed to.',
+    did: ['Built and deployed 3 predictive models.'],
+    period: 'Scott Poonawala, Daman · Aug 2019 to Jul 2021'
+  },
+  {
+    domain: 'GenAI', source: 'Personal project', kpi: '70%', line: 'right passage found, up from 47%',
+    plain: 'With a re-read step, the right passage was in the top 5 for 21 of 30 test questions, up from 14 of 30.',
+    chart: { kind: 'bars', axis: 'Questions where the right passage was in the top 5, out of 30', delta: '+7 questions', rows: [{ label: 'Before re-read', v: 47, text: '14 of 30 · 47%' }, { label: 'After re-read', v: 70, text: '21 of 30 · 70%' }] },
+    problem: 'Searching a PDF by keyword or by meaning alone misses many questions.',
+    did: ['Combined keyword and meaning search, then re-read the top results with a cross-encoder.', 'Compared four setups side by side on the same 30 questions.'],
+    tools: ['BM25', 'FAISS', 'Cross-encoder'],
+    period: 'Personal project · 2026',
+    link: { href: 'docmind/', label: 'See all four setups' }
+  }
 ];
 
 // Certificates shown as badges in the carousel. To add one, append an item here.
