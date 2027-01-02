@@ -188,7 +188,7 @@ export default function Apps() {
   const [open, setOpen] = useState<number | null>(null);
   return (
     <div className="apps" id="apps" aria-labelledby="apps-h">
-      <h3 id="apps-h" className="apps-h">Apps I built for myself</h3>
+      <h3 id="apps-h" className="apps-h sec-h">Apps I built for myself</h3>
       <p className="lede">Small tools I built with AI coding tools for my own daily problems. Click one for the gap, my fix and the numbers.</p>
       <ul className="aw">
         {apps.map((a, i) => (

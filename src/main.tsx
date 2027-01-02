@@ -218,7 +218,7 @@ function App() {
 
         <section id="how" className="wrap section" aria-labelledby="how-h">
           <h2 id="how-h">How I work</h2>
-          <p className="lede" style={{ marginBottom: 48 }}>The loop I run when a team brings me a problem.</p>
+          <p className="lede">The loop I run when a team brings me a problem.</p>
           <ol className="hw">
             {steps.map((s, i) => (
               <li key={s.n} className={"hw-step" + (i === steps.length - 1 ? " last" : "")}>
@@ -237,7 +237,7 @@ function App() {
         </section>
 
         <section id="experience" className="wrap section" aria-labelledby="exp-h">
-          <h2 id="exp-h" style={{ marginBottom: 40 }}>Experience</h2>
+          <h2 id="exp-h" className="no-lede">Experience</h2>
           <div>
             {jobs.map((j) => (
               <div key={j.role + j.dates} className="job">
@@ -266,7 +266,7 @@ function App() {
         </section>
 
         <section id="skills" className="wrap section" aria-labelledby="skills-h">
-          <h2 id="skills-h" style={{ marginBottom: 40 }}>Skills</h2>
+          <h2 id="skills-h" className="no-lede">Skills</h2>
           <div className="skills">
             {skills.map((g) => (
               <div key={g.title} className="skill">

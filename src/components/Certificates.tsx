@@ -75,10 +75,8 @@ export default function Certificates() {
   const [open, setOpen] = useState<Cert | null>(null);
   return (
     <div className="certs">
-      <div className="certs-head">
-        <h3>Certifications</h3>
-        <p>Click a certification to see the certificate.</p>
-      </div>
+      <h3 className="sec-h">Certifications</h3>
+      <p className="lede">Click a certification to see the certificate.</p>
       <ul className="cw">
         {certs.map((c) => (
           <li key={c.id}>

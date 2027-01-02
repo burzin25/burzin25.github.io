@@ -1063,9 +1063,6 @@ main { overflow-x: clip; }
 
 /* ===== Certifications: wall of badges ===== */
 .certs { margin-top: 88px; }
-.certs-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
-.certs-head h3 { font-size: 24px; letter-spacing: -0.02em; }
-.certs-head p { font-size: 14.5px; color: var(--muted); }
 .cw { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px; }
 .cw li { display: flex; flex: 0 1 328px; min-width: 260px; }
 .cw-tile {
@@ -1223,3 +1220,41 @@ main { overflow-x: clip; }
 .cw-tile.branded .cw-mark { width: 64px; height: 64px; border-radius: 17px; }
 .aw-tile { gap: 6px; }
 .aw-go, .cw-foot { border-top-color: rgba(255,255,255,.28); }
+
+/* ===== One rhythm: same heading style everywhere, tighter spacing, one-line subtitles ===== */
+.section h2, .im-section h2, .sec-h, .apps-h {
+  font-size: 40px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 600; margin: 0 0 10px;
+}
+.lede, .apps .lede { font-size: 18px; line-height: 1.5; max-width: none; margin: 0 0 28px; }
+.section h2.no-lede { margin-bottom: 28px; }
+#how .lede { margin-bottom: 36px !important; }
+
+.section { padding-top: 84px; }
+.section:last-of-type { padding-bottom: 72px; }
+#impact, #work, #how, #experience, #skills { padding-bottom: 72px; }
+#impact, .im-section { padding-top: 72px; }
+#skills { padding-bottom: 120px; }
+#impact::before, #work::before, #how::before, #experience::before, #skills::before {
+  background: linear-gradient(180deg, var(--prev) 0, var(--band) 120px, var(--band) 100%);
+}
+#skills::before { background: linear-gradient(180deg, var(--prev) 0, var(--band) 120px, var(--band) calc(100% - 120px), #1B2631 100%); }
+
+.apps { padding: 64px 0 48px; margin-top: 32px; }
+.apps::before { background: linear-gradient(180deg, #fff 0, #DCE8EE 80px, #DCE8EE calc(100% - 80px), #fff 100%); }
+.certs { margin-top: 56px; }
+.contact .wrap { padding-top: 80px; }
+
+@media (max-width: 720px) {
+  .section h2, .im-section h2, .sec-h, .apps-h { font-size: 32px; margin-bottom: 8px; }
+  .lede, .apps .lede { font-size: 16.5px; margin-bottom: 20px; }
+  .section h2.no-lede { margin-bottom: 20px; }
+  #how .lede { margin-bottom: 24px !important; }
+  .section { padding-top: 56px; }
+  .section:last-of-type { padding-bottom: 48px; }
+  #impact, #work, #how, #experience, #skills { padding-bottom: 48px; }
+  #impact, .im-section { padding-top: 48px; }
+  #skills { padding-bottom: 88px; }
+  .apps { padding: 52px 0 36px; margin-top: 24px; }
+  .certs { margin-top: 44px; }
+  .contact .wrap { padding-top: 56px; }
+}
