@@ -204,9 +204,8 @@ function App() {
         <section id="top" className="hero-band" aria-label="Introduction">
           <div className="wrap hero">
             <img className="avatar" src={`${base}burzin.jpg`} width={88} height={88} alt="Burzin Wadia" />
-            <div className="avail"><i aria-hidden="true" />Open to Data Scientist, AI Engineer and Forward Deployed Engineer roles</div>
-            <h1>I build the whole system: hardware, model, software and dashboard.</h1>
-            <p>Mechanical engineer turned ML engineer. I build AI and data systems for industry, from the shop floor to the dashboard.</p>
+            <h1>I build the AI, then lead it into daily use.</h1>
+            <p>Mechanical engineer turned ML engineer. I lead projects from sensors and data through models, software and dashboards, then hand them to the teams who run them.</p>
             <div className="cta">
               <a href="#work" className="btn">See selected work</a>
               <a href={links.booking} className="btn alt" target="_blank" rel="noopener noreferrer">Book a 30-minute call</a>
