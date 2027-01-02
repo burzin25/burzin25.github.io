@@ -1,5 +1,7 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { apps, type AppCase, type Flow, type FNode } from "../data/apps";
+
+const base = import.meta.env.BASE_URL;
 
 type Box = FNode & { x: number; y: number; w: number; h: number; lines: string[] };
 const LH = 16;
@@ -103,21 +105,16 @@ function FlowSvg({ flow, tall }: { flow: Flow; tall: boolean }) {
   );
 }
 
-function Icon({ id }: { id: string }) {
-  const p = { width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
-  if (id === "fuelwell") return <svg {...p}><path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14z" /><path d="M5 19c3-4 6-6 9-8" /></svg>;
-  if (id === "burzineats") return <svg {...p}><path d="M3 12h18a9 9 0 0 1-18 0z" /><path d="M8 8c0-1.5 1-2 1-3.5M13 8c0-1.5 1-2 1-3.5" /></svg>;
-  if (id === "spend") return <svg {...p}><circle cx="12" cy="12" r="9" /><path d="M12 7v10M9.5 9.5c.5-1 4.5-1.3 4.5 1 0 2.2-4.5 1.2-4.5 3.5 0 1.9 4 1.7 4.7.5" /></svg>;
-  return <svg {...p}><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>;
-}
-
 function Panel({ a }: { a: AppCase }) {
   return (
-    <article className="ap-panel" aria-labelledby={`ap-${a.id}`}>
+    <article className="ap-panel" aria-labelledby="ap-dlg-title">
       <header className="ap-head">
-        <div>
-          <h4 id={`ap-${a.id}`}>{a.name}</h4>
-          <p className="ap-line">{a.line}</p>
+        <div className="ap-id">
+          <span className="ap-logo"><img src={`${base}${a.logo}`} alt="" width="56" height="56" /></span>
+          <div>
+            <h4 id="ap-dlg-title">{a.name}</h4>
+            <p className="ap-line">{a.line}</p>
+          </div>
         </div>
         <div className="ap-meta">
           <div className="tags">{a.stack.map((s) => <span key={s} className="tag mono">{s}</span>)}</div>
@@ -151,21 +148,67 @@ function Panel({ a }: { a: AppCase }) {
   );
 }
 
+function Detail({ index, onIndex, onClose }: { index: number; onIndex: (i: number) => void; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const a = apps[index];
+  useEffect(() => {
+    const d = ref.current;
+    if (d && !d.open) d.showModal();
+  }, []);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight" && index < apps.length - 1) onIndex(index + 1);
+      if (e.key === "ArrowLeft" && index > 0) onIndex(index - 1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [index, onIndex]);
+  return (
+    <dialog
+      ref={ref}
+      className="qv ap-dlg"
+      aria-labelledby="ap-dlg-title"
+      onClose={onClose}
+      onClick={(e) => { if (e.target === ref.current) ref.current?.close(); }}
+    >
+      <div className="qv-panel" key={a.id}>
+        <button type="button" className="qv-x" aria-label="Close" onClick={() => ref.current?.close()}>×</button>
+        <Panel a={a} />
+        <div className="id-nav">
+          <button type="button" className="id-step" disabled={index === 0} onClick={() => onIndex(index - 1)} aria-label="Previous app">←</button>
+          <span className="mono" aria-live="polite">{index + 1} of {apps.length}</span>
+          <button type="button" className="id-step" disabled={index === apps.length - 1} onClick={() => onIndex(index + 1)} aria-label="Next app">→</button>
+        </div>
+      </div>
+    </dialog>
+  );
+}
+
 export default function Apps() {
-  const [id, setId] = useState(apps[0].id);
-  const a = apps.find((x) => x.id === id)!;
+  const [open, setOpen] = useState<number | null>(null);
   return (
     <div className="apps" id="apps" aria-labelledby="apps-h">
       <h3 id="apps-h" className="apps-h">Apps I built for myself</h3>
-      <p className="lede">Small tools for my own daily problems, built with AI coding tools. Each one starts with a gap I felt in the apps I already used.</p>
-      <div className="ap-tabs" role="group" aria-label="Choose an app">
-        {apps.map((x) => (
-          <button key={x.id} type="button" className="ap-tab" aria-pressed={x.id === id} onClick={() => setId(x.id)}>
-            <Icon id={x.id} />{x.name}
-          </button>
+      <p className="lede">Small tools I built with AI coding tools for my own daily problems. Click one for the gap, my fix and the numbers.</p>
+      <ul className="aw">
+        {apps.map((a, i) => (
+          <li key={a.id}>
+            <button
+              type="button"
+              className="aw-tile"
+              style={{ background: a.brand.bg, ["--edge" as string]: a.brand.edge } as React.CSSProperties}
+              aria-haspopup="dialog"
+              onClick={() => setOpen(i)}
+            >
+              <span className="aw-logo"><img src={`${base}${a.logo}`} alt="" width="56" height="56" /></span>
+              <span className="aw-name">{a.name}</span>
+              <span className="aw-line">{a.line}</span>
+              <span className="aw-go" aria-hidden="true">See how it works →</span>
+            </button>
+          </li>
         ))}
-      </div>
-      <Panel key={a.id} a={a} />
+      </ul>
+      {open !== null ? <Detail index={open} onIndex={setOpen} onClose={() => setOpen(null)} /> : null}
     </div>
   );
 }
