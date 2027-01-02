@@ -114,9 +114,8 @@ export type CertBrand = {
   bg: string;
   /** text colour on the tile */
   fg: string;
-  /** two darker shades of the background, used for the 3D edge */
+  /** a darker shade of the background, used for the tile's bottom edge */
   edge: string;
-  edge2: string;
   /** "microsoft" draws the built-in logo; otherwise a path under public/, e.g. "certs/logos/aws.svg" */
   logo: string;
 };
@@ -148,7 +147,6 @@ export const certs: Cert[] = [
       bg: 'linear-gradient(150deg, #2b95e6 0%, #0078D4 48%, #005a9e 100%)',
       fg: '#ffffff',
       edge: '#00457d',
-      edge2: '#00365f',
       logo: 'microsoft'
     },
     href: 'https://learn.microsoft.com/en-us/users/burzinwadia-6705/credentials/ea9430edb7d7002c'

@@ -1071,54 +1071,40 @@ main { overflow-x: clip; }
   .im-all:hover { background: var(--accent-tint); }
 }
 
-/* ===== Certifications: 3D badge carousel ===== */
+/* ===== Certifications: wall of badges ===== */
 .certs { margin-top: 88px; }
-.certs-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+.certs-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
 .certs-head h3 { font-size: 24px; letter-spacing: -0.02em; }
 .certs-head p { font-size: 14.5px; color: var(--muted); }
-.cf { position: relative; }
-.cf-track { position: relative; display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 44px calc(50% - 120px) 64px; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; cursor: grab; }
-.cf-track::-webkit-scrollbar { display: none; }
-.cf-track.drag { scroll-snap-type: none; cursor: grabbing; user-select: none; }
-.cf-item { flex: none; width: 240px; scroll-snap-align: center; scroll-snap-stop: always; }
-.cf-tile {
-  --rot: 0deg; --sc: 1; --tz: 0px; --op: 1; --sheen: 50%;
-  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 240px; height: 300px; padding: 26px 24px 24px; border: 0; border-radius: 26px; text-align: left; font: inherit; cursor: pointer;
-  transform: perspective(1000px) translateZ(var(--tz)) rotateY(var(--rot)) scale(var(--sc)); opacity: var(--op);
-  transition: box-shadow .2s;
-  box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 -2px 0 rgba(0,0,0,.18) inset, 0 3px 0 var(--edge), 0 6px 0 var(--edge2), 0 30px 40px -18px rgba(27,38,49,.55);
-  overflow: hidden;
+.cw { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px; }
+.cw li { display: flex; flex: 0 1 328px; min-width: 260px; }
+.cw-tile {
+  position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-areas: "mark text" "foot foot"; column-gap: 16px; row-gap: 22px; width: 100%; min-height: 172px; padding: 22px 22px 18px; border: 0; border-radius: 20px; text-align: left; font: inherit; cursor: pointer; overflow: hidden;
+  box-shadow: 0 1px 0 rgba(255,255,255,.3) inset, 0 -2px 0 rgba(0,0,0,.16) inset, 0 3px 0 var(--edge), 0 18px 28px -16px rgba(27,38,49,.5);
+  transition: transform .18s ease, box-shadow .18s ease;
 }
-.cf-tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.28) 45%, transparent 60%) no-repeat; background-size: 260% 100%; background-position: var(--sheen) 0; }
-.cf-tile:hover { box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 -2px 0 rgba(0,0,0,.18) inset, 0 3px 0 var(--edge), 0 6px 0 var(--edge2), 0 36px 46px -16px rgba(27,38,49,.6); }
-.cf-tile:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; }
-.tone-ink { background: linear-gradient(150deg, #2d3d4b 0%, #1B2631 70%); color: #fff; --edge: #0d141b; --edge2: #0a1016; --tint: #A5C8D6; }
-.tone-sky { background: linear-gradient(150deg, #c9e0ea 0%, #A5C8D6 75%); color: #1B2631; --edge: #7fa6b6; --edge2: #6c909f; --tint: #25566a; }
-.tone-slate { background: linear-gradient(150deg, #5b6d6f 0%, #3F4E4F 75%); color: #fff; --edge: #2a3536; --edge2: #212a2b; --tint: #D9E4E0; }
-.tone-sage { background: linear-gradient(150deg, #eef4f1 0%, #D9E4E0 75%); color: #1B2631; --edge: #b4c6bf; --edge2: #a2b6ae; --tint: #25566a; }
-.cf-mark { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; color: var(--tint); background: rgba(255,255,255,.1); box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 -2px 6px rgba(0,0,0,.18) inset, 0 6px 14px -6px rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.22); margin-bottom: 18px; }
-.tone-sky .cf-mark, .tone-sage .cf-mark { background: rgba(255,255,255,.5); border-color: rgba(27,38,49,.15); box-shadow: 0 1px 0 #fff inset, 0 6px 14px -8px rgba(27,38,49,.35); }
-.cf-issuer { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
-.cf-title { font-size: 26px; line-height: 1.12; letter-spacing: -0.02em; font-weight: 650; }
-.cf-date { margin-top: auto; font-size: 13px; opacity: .8; }
-.cf-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 8px 20px -8px rgba(27,38,49,.35); z-index: 200; display: grid; place-items: center; }
-.cf-nav:hover { border-color: var(--accent); color: var(--accent-text); }
-.cf-nav.prev { left: 0; } .cf-nav.next { right: 0; }
-.cf-dots { display: flex; justify-content: center; gap: 4px; margin-top: -30px; }
-.cf-dots button { width: 24px; height: 24px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
-.cf-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #b9c9d1; transition: width .2s, background .2s; }
-.cf-dots button.on::before { width: 22px; border-radius: 99px; background: var(--accent); }
+.cw-tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.2) 50%, transparent 65%); }
+.cw-tile:hover { transform: translateY(-4px); box-shadow: 0 1px 0 rgba(255,255,255,.3) inset, 0 -2px 0 rgba(0,0,0,.16) inset, 0 3px 0 var(--edge), 0 26px 34px -16px rgba(27,38,49,.55); }
+.cw-tile:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.tone-ink { background: linear-gradient(150deg, #2d3d4b 0%, #1B2631 70%); color: #fff; --edge: #0d141b; --tint: #A5C8D6; }
+.tone-sky { background: linear-gradient(150deg, #c9e0ea 0%, #A5C8D6 75%); color: #1B2631; --edge: #7fa6b6; --tint: #25566a; }
+.tone-slate { background: linear-gradient(150deg, #5b6d6f 0%, #3F4E4F 75%); color: #fff; --edge: #2a3536; --tint: #D9E4E0; }
+.tone-sage { background: linear-gradient(150deg, #eef4f1 0%, #D9E4E0 75%); color: #1B2631; --edge: #b4c6bf; --tint: #25566a; }
+.cw-mark { grid-area: mark; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; color: var(--tint); background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); }
+.tone-sky .cw-mark, .tone-sage .cw-mark { background: rgba(255,255,255,.55); border-color: rgba(27,38,49,.15); }
+.cw-tile.branded .cw-mark { background: #fff; border: 0; box-shadow: 0 6px 14px -8px rgba(0,0,0,.5); }
+.cw-text { grid-area: text; display: flex; flex-direction: column; gap: 6px; align-self: center; min-width: 0; }
+.cw-issuer { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+.cw-title { font-size: 22px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 650; }
+.cw-foot { grid-area: foot; align-self: end; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12.5px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.25); }
+.tone-sky .cw-foot, .tone-sage .cw-foot { border-top-color: rgba(27,38,49,.18); }
+.cw-view { font-weight: 600; opacity: .95; }
 .cert-img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
 .cert-dlg { max-width: min(860px, calc(100vw - 32px)); }
-/* Issuer-branded tiles: colours and logo come from the certificate's own `brand` data */
-.cf-tile.branded .cf-mark { background: #fff; border-radius: 16px; border: 0; box-shadow: 0 1px 0 #fff inset, 0 8px 16px -8px rgba(0,0,0,.5); }
 .cert-meta { display: flex; align-items: center; gap: 8px; }
 .cert-meta-logo { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; background: #fff; border: 1px solid var(--line); }
 @media (max-width: 720px) {
   .certs { margin-top: 64px; }
-  .cf-track { padding-left: calc(50% - 110px); padding-right: calc(50% - 110px); gap: 20px; }
-  .cf-item, .cf-tile { width: 220px; }
-  .cf-tile { height: 280px; }
-  .cf-nav { display: none; }
+  .cw li { flex: 1 1 100%; }
 }
-@media (prefers-reduced-motion: reduce) { .cf-tile { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cw-tile { transition: none; } .cw-tile:hover { transform: none; } }

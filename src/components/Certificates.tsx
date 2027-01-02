@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { certs, type Cert } from "../data/content";
 
 const base = import.meta.env.BASE_URL;
-const STEP = 268; // tile width + gap, used by the arrow buttons
 
 function Mark() {
   return (
@@ -33,7 +32,7 @@ function Logo({ src, size }: { src: string; size: number }) {
 
 function brandStyle(c: Cert): React.CSSProperties | undefined {
   if (!c.brand) return undefined;
-  return { background: c.brand.bg, color: c.brand.fg, ["--edge" as string]: c.brand.edge, ["--edge2" as string]: c.brand.edge2 };
+  return { background: c.brand.bg, color: c.brand.fg, ["--edge" as string]: c.brand.edge };
 }
 
 function CertDialog({ c, onClose }: { c: Cert; onClose: () => void }) {
@@ -73,123 +72,36 @@ function CertDialog({ c, onClose }: { c: Cert; onClose: () => void }) {
 }
 
 export default function Certificates() {
-  const track = useRef<HTMLDivElement>(null);
-  const tiles = useRef<(HTMLButtonElement | null)[]>([]);
-  const drag = useRef({ on: false, x: 0, left: 0, moved: false });
-  const [active, setActive] = useState(0);
   const [open, setOpen] = useState<Cert | null>(null);
-  const [dragging, setDragging] = useState(false);
-
-  // Sets each tile's tilt, size and depth from its distance to the centre of the strip.
-  const update = useCallback(() => {
-    const tr = track.current;
-    if (!tr) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const mid = tr.scrollLeft + tr.clientWidth / 2;
-    let best = 0;
-    let bestA = Infinity;
-    tiles.current.forEach((el, i) => {
-      if (!el) return;
-      const d = (el.offsetLeft + el.offsetWidth / 2 - mid) / STEP;
-      const a = Math.abs(d);
-      if (a < bestA) { bestA = a; best = i; }
-      const k = Math.min(a, 1.5);
-      el.style.setProperty("--rot", `${reduce ? 0 : -Math.max(-1.2, Math.min(1.2, d)) * 32}deg`);
-      el.style.setProperty("--sc", String(1 - 0.15 * k));
-      el.style.setProperty("--tz", `${-k * 70}px`);
-      el.style.setProperty("--op", String(1 - 0.32 * k));
-      el.style.setProperty("--sheen", `${50 - Math.max(-1, Math.min(1, d)) * 60}%`);
-      el.style.zIndex = String(Math.round(100 - a * 20));
-    });
-    setActive(best);
-  }, []);
-
-  useEffect(() => {
-    const tr = track.current;
-    if (!tr) return;
-    let raf = 0;
-    const onScroll = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); };
-    tr.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    update();
-    document.fonts?.ready.then(update);
-    return () => { cancelAnimationFrame(raf); tr.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
-  }, [update]);
-
-  const go = (dir: number) => track.current?.scrollBy({ left: dir * STEP, behavior: "smooth" });
-  const center = (i: number) => tiles.current[i]?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
-
-  // Mouse drag to slide (touch and trackpad already scroll natively).
-  const down = (e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse" || !track.current) return;
-    drag.current = { on: true, x: e.clientX, left: track.current.scrollLeft, moved: false };
-  };
-  const move = (e: React.PointerEvent) => {
-    const d = drag.current;
-    if (!d.on || !track.current) return;
-    const dx = e.clientX - d.x;
-    if (!d.moved && Math.abs(dx) > 6) { d.moved = true; setDragging(true); }
-    if (d.moved) track.current.scrollLeft = d.left - dx;
-  };
-  const up = () => {
-    const d = drag.current;
-    if (!d.on) return;
-    d.on = false;
-    if (d.moved) { setDragging(false); setTimeout(() => { drag.current.moved = false; }, 0); }
-  };
-
-  const many = certs.length > 1;
   return (
     <div className="certs">
       <div className="certs-head">
         <h3>Certifications</h3>
-        <p>{many ? "Slide to browse. Click a badge to see the certificate." : "Click the badge to see the certificate."}</p>
+        <p>Click a certification to see the certificate.</p>
       </div>
-      <div className="cf">
-        <div
-          ref={track}
-          className={"cf-track" + (dragging ? " drag" : "")}
-          role="list"
-          aria-label="Certifications"
-          onPointerDown={down}
-          onPointerMove={move}
-          onPointerUp={up}
-          onPointerLeave={up}
-        >
-          {certs.map((c, i) => (
-            <div role="listitem" key={c.id} className="cf-item">
-              <button
-                type="button"
-                ref={(el) => { tiles.current[i] = el; }}
-                className={`cf-tile ${c.brand ? "branded" : `tone-${c.tone}`}`}
-                style={brandStyle(c)}
-                aria-haspopup="dialog"
-                aria-current={active === i ? "true" : undefined}
-                onFocus={() => center(i)}
-                onClick={() => { if (drag.current.moved) return; center(i); setOpen(c); }}
-              >
-                <span className="cf-mark">{c.brand ? <Logo src={c.brand.logo} size={36} /> : <Mark />}</span>
-                <span className="cf-issuer mono">{c.eyebrow ?? c.issuer}</span>
-                <span className="cf-title">{c.title}</span>
-                <span className="cf-date mono">{c.date}</span>
-              </button>
-            </div>
-          ))}
-        </div>
-        {many && (
-          <>
-            <button type="button" className="cf-nav prev" aria-label="Previous certificate" onClick={() => go(-1)}>‹</button>
-            <button type="button" className="cf-nav next" aria-label="Next certificate" onClick={() => go(1)}>›</button>
-          </>
-        )}
-      </div>
-      {many && (
-        <div className="cf-dots" role="group" aria-label="Choose certificate">
-          {certs.map((c, i) => (
-            <button key={c.id} type="button" className={active === i ? "on" : ""} aria-label={`Show ${c.title}`} aria-pressed={active === i} onClick={() => center(i)} />
-          ))}
-        </div>
-      )}
+      <ul className="cw">
+        {certs.map((c) => (
+          <li key={c.id}>
+            <button
+              type="button"
+              className={`cw-tile ${c.brand ? "branded" : `tone-${c.tone}`}`}
+              style={brandStyle(c)}
+              aria-haspopup="dialog"
+              onClick={() => setOpen(c)}
+            >
+              <span className="cw-mark">{c.brand ? <Logo src={c.brand.logo} size={34} /> : <Mark />}</span>
+              <span className="cw-text">
+                <span className="cw-issuer mono">{c.eyebrow ?? c.issuer}</span>
+                <span className="cw-title">{c.title}</span>
+              </span>
+              <span className="cw-foot mono">
+                <span>{c.date}</span>
+                <span className="cw-view">View certificate →</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
       {open && <CertDialog c={open} onClose={() => setOpen(null)} />}
     </div>
   );
