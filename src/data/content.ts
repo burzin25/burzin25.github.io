@@ -109,12 +109,28 @@ export const impact: { domain: ImpactDomain; source: string; kpi: string; captio
 
 // Certificates shown as badges in the carousel. To add one, append an item here.
 // Optional image: drop the file in public/certs/ and set image to "certs/<file>" so the pop-up shows it.
+export type CertBrand = {
+  /** CSS background for the tile, e.g. a gradient in the issuer's colours */
+  bg: string;
+  /** text colour on the tile */
+  fg: string;
+  /** two darker shades of the background, used for the 3D edge */
+  edge: string;
+  edge2: string;
+  /** "microsoft" draws the built-in logo; otherwise a path under public/, e.g. "certs/logos/aws.svg" */
+  logo: string;
+};
+
 export type Cert = {
   id: string;
   title: string;
   issuer: string;
   date: string;
   tone: 'ink' | 'sky' | 'slate' | 'sage';
+  /** issuer look: colours and logo. Optional; without it the tile uses the site palette */
+  brand?: CertBrand;
+  /** small line above the title, e.g. the issuer's own programme name */
+  eyebrow?: string;
   image?: string;
   alt?: string;
   href?: string;
@@ -127,6 +143,14 @@ export const certs: Cert[] = [
     issuer: 'Microsoft',
     date: 'Nov 2025',
     tone: 'ink',
+    eyebrow: 'Microsoft Certified',
+    brand: {
+      bg: 'linear-gradient(150deg, #2b95e6 0%, #0078D4 48%, #005a9e 100%)',
+      fg: '#ffffff',
+      edge: '#00457d',
+      edge2: '#00365f',
+      logo: 'microsoft'
+    },
     href: 'https://learn.microsoft.com/en-us/users/burzinwadia-6705/credentials/ea9430edb7d7002c'
   }
 ];

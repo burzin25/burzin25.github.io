@@ -14,6 +14,28 @@ function Mark() {
   );
 }
 
+// Four-square mark, drawn from the published geometry: four equal squares with a small gap.
+function MicrosoftLogo({ size }: { size: number }) {
+  return (
+    <svg viewBox="0 0 23 23" width={size} height={size} aria-hidden="true" focusable="false">
+      <rect x="1" y="1" width="10" height="10" fill="#F25022" />
+      <rect x="12" y="1" width="10" height="10" fill="#7FBA00" />
+      <rect x="1" y="12" width="10" height="10" fill="#00A4EF" />
+      <rect x="12" y="12" width="10" height="10" fill="#FFB900" />
+    </svg>
+  );
+}
+
+function Logo({ src, size }: { src: string; size: number }) {
+  if (src === "microsoft") return <MicrosoftLogo size={size} />;
+  return <img src={`${base}${src}`} alt="" width={size} height={size} style={{ objectFit: "contain" }} />;
+}
+
+function brandStyle(c: Cert): React.CSSProperties | undefined {
+  if (!c.brand) return undefined;
+  return { background: c.brand.bg, color: c.brand.fg, ["--edge" as string]: c.brand.edge, ["--edge2" as string]: c.brand.edge2 };
+}
+
 function CertDialog({ c, onClose }: { c: Cert; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -30,7 +52,10 @@ function CertDialog({ c, onClose }: { c: Cert; onClose: () => void }) {
     >
       <div className="qv-panel">
         <button type="button" className="qv-x" aria-label="Close certificate" onClick={() => ref.current?.close()}>×</button>
-        <div className="qv-meta mono">{c.issuer} · {c.date}</div>
+        <div className="qv-meta mono cert-meta">
+          {c.brand && <span className="cert-meta-logo"><Logo src={c.brand.logo} size={18} /></span>}
+          <span>{c.eyebrow ?? c.issuer} · {c.date}</span>
+        </div>
         <h3 id="cert-title">{c.title}</h3>
         {c.image ? (
           <img className="cert-img" src={`${base}${c.image}`} alt={c.alt ?? `${c.title} certificate from ${c.issuer}`} />
@@ -136,14 +161,15 @@ export default function Certificates() {
               <button
                 type="button"
                 ref={(el) => { tiles.current[i] = el; }}
-                className={`cf-tile tone-${c.tone}`}
+                className={`cf-tile ${c.brand ? "branded" : `tone-${c.tone}`}`}
+                style={brandStyle(c)}
                 aria-haspopup="dialog"
                 aria-current={active === i ? "true" : undefined}
                 onFocus={() => center(i)}
                 onClick={() => { if (drag.current.moved) return; center(i); setOpen(c); }}
               >
-                <span className="cf-mark"><Mark /></span>
-                <span className="cf-issuer mono">{c.issuer}</span>
+                <span className="cf-mark">{c.brand ? <Logo src={c.brand.logo} size={36} /> : <Mark />}</span>
+                <span className="cf-issuer mono">{c.eyebrow ?? c.issuer}</span>
                 <span className="cf-title">{c.title}</span>
                 <span className="cf-date mono">{c.date}</span>
               </button>

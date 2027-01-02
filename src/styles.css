@@ -1110,6 +1110,10 @@ main { overflow-x: clip; }
 .cf-dots button.on::before { width: 22px; border-radius: 99px; background: var(--accent); }
 .cert-img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
 .cert-dlg { max-width: min(860px, calc(100vw - 32px)); }
+/* Issuer-branded tiles: colours and logo come from the certificate's own `brand` data */
+.cf-tile.branded .cf-mark { background: #fff; border-radius: 16px; border: 0; box-shadow: 0 1px 0 #fff inset, 0 8px 16px -8px rgba(0,0,0,.5); }
+.cert-meta { display: flex; align-items: center; gap: 8px; }
+.cert-meta-logo { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; background: #fff; border: 1px solid var(--line); }
 @media (max-width: 720px) {
   .certs { margin-top: 64px; }
   .cf-track { padding-left: calc(50% - 110px); padding-right: calc(50% - 110px); gap: 20px; }
