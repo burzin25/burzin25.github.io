@@ -106,3 +106,27 @@ export const impact: { domain: ImpactDomain; source: string; kpi: string; captio
   { domain: 'Machine Learning', source: 'Scott Poonawala', kpi: '33%', caption: 'shorter production cycle from 3 deployed predictive models', visual: { kind: 'bars', axis: 'Cycle time, before = 100', rows: [{ label: 'Before', v: 100, text: '100' }, { label: 'After', v: 67, text: '67' }] } },
   { domain: 'GenAI', source: 'Personal project', kpi: '70%', caption: 'right passage in the top 5, up from 47% after adding a re-read step', visual: { kind: 'bars', axis: 'Hit rate on a 30-question test', rows: [{ label: 'Before', v: 47, text: '47%' }, { label: 'After', v: 70, text: '70%' }] }, demo: 'docmind/' }
 ];
+
+// Certificates shown as badges in the carousel. To add one, append an item here.
+// Optional image: drop the file in public/certs/ and set image to "certs/<file>" so the pop-up shows it.
+export type Cert = {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string;
+  tone: 'ink' | 'sky' | 'slate' | 'sage';
+  image?: string;
+  alt?: string;
+  href?: string;
+};
+
+export const certs: Cert[] = [
+  {
+    id: 'azure-fundamentals',
+    title: 'Azure Fundamentals',
+    issuer: 'Microsoft',
+    date: 'Nov 2025',
+    tone: 'ink',
+    href: 'https://learn.microsoft.com/en-us/users/burzinwadia-6705/credentials/ea9430edb7d7002c'
+  }
+];

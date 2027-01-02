@@ -5,6 +5,7 @@ import "@fontsource-variable/geist-mono";
 import "./styles.css";
 import Impact from "./components/Impact";
 import Apps from "./components/Apps";
+import Certificates from "./components/Certificates";
 import { tabs, works, steps, jobs, learn, skills, links, type Category } from "./data/content";
 import { plates } from "./data/tpl";
 import HeatCanvas from "./components/HeatCanvas";
@@ -256,7 +257,7 @@ function App() {
             ))}
             <div className="learn">
               <div className="k mono">Background</div>
-              {learn.map((e) => (
+              {learn.filter((e) => e.k !== "Certification").map((e) => (
                 <div key={e.t}>
                   <b>{e.t}</b>
                   {'href' in e && e.href ? <a className="lnk" href={e.href} target="_blank" rel="noopener noreferrer">{e.d} →</a> : <span>{e.d}</span>}
@@ -276,6 +277,7 @@ function App() {
               </div>
             ))}
           </div>
+          <Certificates />
         </section>
       </main>
 
