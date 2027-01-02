@@ -11,7 +11,6 @@ import { plates } from "./data/tpl";
 import HeatCanvas from "./components/HeatCanvas";
 
 const base = import.meta.env.BASE_URL;
-const ROLE_MAILS = ["Data Scientist", "AI Engineer", "Forward Deployed Engineer"];
 
 const NAV_IDS = ["work", "how", "experience", "skills", "contact"];
 
@@ -289,12 +288,6 @@ function App() {
             <a href={links.linkedin} className="lnk" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href={links.github} className="lnk" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href={`${base}resume/`} className="lnk">Résumé</a>
-          </div>
-          <div className="roles">
-            <span className="mono">Hiring for a role? Start an email</span>
-            {ROLE_MAILS.map((r) => (
-              <a key={r} className="lnk" href={`mailto:${links.email}?subject=${encodeURIComponent(r + " role: Burzin Wadia")}&body=${encodeURIComponent("Hi Burzin,\n\nCompany:\nRole and location:\nLink to the job description:\n")}`}>{r}</a>
-            ))}
           </div>
           <div className="foot mono">Burzin Wadia · Chicago area</div>
         </div>

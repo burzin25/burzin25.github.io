@@ -27,7 +27,7 @@ export const apps: AppCase[] = [
     stack: ["JavaScript", "PWA", "Works offline"],
     href: "https://github.com/burzin25/fuelwell",
     logo: "apps/fuelwell.png",
-    brand: { bg: "linear-gradient(150deg, #34895a 0%, #2a7749 55%, #1d5735 100%)", edge: "#143d27" },
+    brand: { bg: "#2a7749", edge: "#143d27" },
     gaps: ["Count calories only", "No gas or skin filter", "Ignore my day"],
     fixes: ["Skin, hair and lab-aware", "Plans around my schedule", "Data stays on my phone"],
     flow: {
@@ -54,7 +54,7 @@ export const apps: AppCase[] = [
     stack: ["JavaScript", "Firebase", "Gemini"],
     href: "https://github.com/burzin25/burzineats",
     logo: "apps/burzineats.png",
-    brand: { bg: "linear-gradient(150deg, #128a94 0%, #0e7c86 55%, #09606a 100%)", edge: "#07454d" },
+    brand: { bg: "#0e7c86", edge: "#07454d" },
     gaps: ["Typing every item", "Western food data", "One-size targets"],
     fixes: ["Say it, it is logged", "Checks an Indian food table", "Targets from my conditions"],
     flow: {
@@ -81,7 +81,7 @@ export const apps: AppCase[] = [
     stack: ["JavaScript", "PWA", "Web Crypto"],
     href: "https://github.com/burzin25/spend_app",
     logo: "apps/spend.png",
-    brand: { bg: "linear-gradient(150deg, #6b8262 0%, #5a6e52 55%, #45563f 100%)", edge: "#313d2d" },
+    brand: { bg: "#5a6e52", edge: "#313d2d" },
     gaps: ["Too many taps", "Bank logins", "Trips mixed in"],
     fixes: ["One-tap presets and voice", "Reads a PDF statement here", "Separate travel mode"],
     flow: {
@@ -107,7 +107,7 @@ export const apps: AppCase[] = [
     stack: ["Electron", "JavaScript", "Windows, Mac, Linux"],
     href: "https://github.com/burzin25/blink-desk-buddy",
     logo: "apps/blink.png",
-    brand: { bg: "linear-gradient(150deg, #3a3868 0%, #25234a 55%, #17162f 100%)", edge: "#0d0c1d" },
+    brand: { bg: "#25234a", edge: "#0d0c1d" },
     gaps: ["To-dos I forget", "Timers that cannot see me", "Streaks buried in menus"],
     fixes: ["Floats on top of my screen", "Notices when I go idle", "Score and streak at a glance"],
     flow: {

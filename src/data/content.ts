@@ -234,7 +234,7 @@ export const certs: Cert[] = [
     tone: 'ink',
     eyebrow: 'Microsoft Certified',
     brand: {
-      bg: 'linear-gradient(150deg, #2b95e6 0%, #0078D4 48%, #005a9e 100%)',
+      bg: '#0067b8',
       fg: '#ffffff',
       edge: '#00457d',
       logo: 'microsoft'
